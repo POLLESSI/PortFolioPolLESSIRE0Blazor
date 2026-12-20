@@ -37,7 +37,7 @@ _ 🌍 **Interests**: Geology, Astronomy, Computer Science, Cybersecurity, Mecha
 ## 🚀 Deployment
 
 This portfolio is hosted for free on [GitHub Pages / Azure Static Web Apps / Netlify - adapt as you wish], accessible here:
-👉 **[Lien vers le site en ligne]**
+👉 **(https://pollessi.github.io/PortFolioPolLESSIRE0Blazor/)**
 
 ---
 
