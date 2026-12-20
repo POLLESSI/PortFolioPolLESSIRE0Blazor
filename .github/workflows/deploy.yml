@@ -36,32 +36,97 @@
 # For a complete CI/CD sample to get started with GitHub Action workflows for Desktop Applications,
 # refer to https://github.com/microsoft/github-actions-for-desktop-apps
 
-name: Deploy to GitHub Pages
+name: Portfolio - Build and Deploy
 
 on:
   push:
     branches: [master]
 
+  pull_request:
+    branches: [master]
+
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_PATH: PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.csproj
+  DOTNET_VERSION: '10.0.x'
+
 jobs:
-  build-and-deploy:
+
+  build:
+    name: Build and verify
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v3
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: '7.0.x' 
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Publish Blazor WebAssembly
-      run: dotnet publish -c Release -o build
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
 
-    - name: Deploy to GitHub Pages
-      uses: peaceiris/actions-gh-pages@v3
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./build/wwwroot
+      - name: Restore dependencies
+        run: dotnet restore "$PROJECT_PATH"
+
+      - name: Build application
+        run: |
+          dotnet build "$PROJECT_PATH" \
+            --configuration Release \
+            --no-restore
+
+      - name: Publish Blazor WebAssembly
+        run: |
+          dotnet publish "$PROJECT_PATH" \
+            --configuration Release \
+            --no-restore \
+            --output "${{ github.workspace }}/publish"
+
+      - name: Configure GitHub Pages base path
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+
+          sed -i \
+            "s|<base href=\"[^\"]*\" */>|<base href=\"/${REPO_NAME}/\" />|" \
+            publish/wwwroot/index.html
+
+          test -d publish/wwwroot/_framework
+
+          touch publish/wwwroot/.nojekyll
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+  deploy:
+    name: Deploy to production
+
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
