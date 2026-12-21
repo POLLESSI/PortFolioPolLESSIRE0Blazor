@@ -82,26 +82,23 @@ jobs:
           dotnet build "$PROJECT_PATH" \
             --configuration Release \
             --no-restore
-
-      - name: Publish Blazor WebAssembly
-        run: |
-          dotnet publish "$PROJECT_PATH" \
-            --configuration Release \
-            --no-restore \
+            - name: Publish Blazor WebAssembly
             --output "${{ github.workspace }}/publish"
 
-      - name: Configure GitHub Pages base path
+      - name: Prepare GitHub Pages files
         run: |
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
-
-          sed -i \
-            "s|<base href=\"[^\"]*\" */>|<base href=\"/${REPO_NAME}/\" />|" \
-            publish/wwwroot/index.html
-
+          test -f publish/wwwroot/index.html
           test -d publish/wwwroot/_framework
 
-          touch publish/wwwroot/.nojekyll
+          test "$(grep -c '<base href=' \
+            publish/wwwroot/index.html)" -eq 1
 
+          grep -F '<base href="/PortFolioPolLESSIRE0Blazor/" />' \
+            publish/wwwroot/index.html
+
+          cp publish/wwwroot/index.html publish/wwwroot/404.html
+          touch publish/wwwroot/.nojekyll
+          
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
