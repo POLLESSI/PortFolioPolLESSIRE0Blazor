@@ -61,10 +61,16 @@ jobs:
             --no-restore \
             --output "${{ github.workspace }}/publish"
 
-      - name: Prepare GitHub Pages files
+            - name: Prepare GitHub Pages files
         run: |
           test -f publish/wwwroot/index.html
           test -d publish/wwwroot/_framework
+
+          test "$(grep -c '<base href=' \
+            publish/wwwroot/index.html)" -eq 1
+
+          grep -F '<base href="/PortFolioPolLESSIRE0Blazor/" />' \
+            publish/wwwroot/index.html
 
           cp publish/wwwroot/index.html publish/wwwroot/404.html
           touch publish/wwwroot/.nojekyll
@@ -96,16 +102,3 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Prepare GitHub Pages files
-        run: |
-          test -f publish/wwwroot/index.html
-          test -d publish/wwwroot/_framework
-      
-          test "$(grep -c '<base href=' \
-            publish/wwwroot/index.html)" -eq 1
-      
-          grep -F '<base href="/PortFolioPolLESSIRE0Blazor/" />' \
-            publish/wwwroot/index.html
-      
-          cp publish/wwwroot/index.html publish/wwwroot/404.html
-          touch publish/wwwroot/.nojekyll
