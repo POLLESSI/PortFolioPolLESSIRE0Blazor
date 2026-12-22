@@ -8,15 +8,7 @@ namespace PortFolioPolLESSIRE0Blazor
 #nullable disable
         [Inject]
         private IJSRuntime JSRuntime { get; set; }
-        private string GetBackgroundImage()
-        {
-            var hour = DateTime.Now.Hour;
-
-            if (hour < 8) return "/images/dawn.jpg";
-            if (hour < 17) return "/images/day.jpg";
-            if (hour < 20) return "/images/sunset.jpg";
-            return "/images/night.jpg";
-        }
+        private static string GetBackgroundImage() => "images/background.jpg";
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -24,8 +16,7 @@ namespace PortFolioPolLESSIRE0Blazor
             {
                 try
                 {
-                    //Debug
-                    await Task.Delay(100);
+                    await JSRuntime.InvokeVoidAsync("initAnimatedBackground");
                     await JSRuntime.InvokeVoidAsync("initParallax");
                 }
                 catch (JSException jsEx)

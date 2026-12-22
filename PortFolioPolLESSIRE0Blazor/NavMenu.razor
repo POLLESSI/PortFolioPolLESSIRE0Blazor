@@ -1,120 +1,51 @@
 ﻿@inject NavigationManager NavManager
 
-<h1>Nav Menu</h1>
-﻿
+@implements IDisposable
+
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <h1><b><a class="navbar-brand" href="">POL LESSIRE </a></b></h1>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <h1><a class="navbar-brand" href="">POL LESSIRE</a></h1>
+        <button type="button" aria-controls="portfolio-nav" aria-expanded="@(expanded ? "true" : "false")"
+                @onclick="ToggleNavMenu">@(expanded ? "Masquer le menu" : "Afficher le menu")</button>
     </div>
 </div>
-<!-- Bouton Hamburger -->
-@* <input type="checkbox" id="menu-toggle" class="menu-toggle" @bind="IsMenuOpen" />
-<label for="menu-toggle" class="hamburger">
-    <span></span>
-    <span></span>
-    <span></span>
-</label>
- *@
-<!-- Navigation Menu -->
-<nav class="sidebar">
+<nav id="portfolio-nav" class="sidebar" hidden="@(!expanded)" aria-label="Portfolio">
     <ul>
         @if (IsHomePage)
         {
-            <li><NavLink href="/" @onclick="CloseMenu" class="nav-link" activeClass="active">🏠 Accueil</NavLink></li>
+            <li><NavLink href="" class="nav-link">🏠 Accueil</NavLink></li>
 
-            <li><NavLink href="/presentation">🛡 Presentation</NavLink></li>
-            <li><NavLink href="/project" @onclick="CloseMenu" class="nav-link" activeClass="active">🧩 Projets</NavLink></li>
-            <li><NavLink href="/skill">🛠 Skills</NavLink></li>
-            <li><NavLink href="/experience">💼 Experiences</NavLink></li>
-            <li><NavLink href="/language">🌍 Languages</NavLink></li>
-            <li><NavLink href="/education">🎓 Educations</NavLink></li>
-            <li><NavLink href="/certification" @onclick="CloseMenu" class="nav-link" activeClass="active">🎓 Certifications</NavLink></li>
-            <li><NavLink href="/contact" @onclick="CloseMenu" class="nav-link" activeClass="active">📨 Contacts</NavLink></li>
-            <li><NavLink href="/interest">✨ Interests</NavLink></li>
-            <li><NavLink href="/privacy">🛡 Privacy</NavLink></li>
+            <li><NavLink href="project" class="nav-link">🧩 Projets</NavLink></li>
+            <li><NavLink href="skill">🛠 Skills</NavLink></li>
+            <li><NavLink href="experience">💼 Experiences</NavLink></li>
+            <li><NavLink href="language">🌍 Languages</NavLink></li>
+            <li><NavLink href="education">🎓 Educations</NavLink></li>
+            <li><NavLink href="certification" class="nav-link">🎓 Certifications</NavLink></li>
+            <li><NavLink href="contact" class="nav-link">📨 Contacts</NavLink></li>
+            <li><NavLink href="interest">✨ Interests</NavLink></li>
+            <li><NavLink href="privacy">🛡 Privacy</NavLink></li>
         }
         else
         {
-            <li><NavLink href="/" @onclick="CloseMenu" class="nav-link" activeClass="active">⬅️ Retour Accueil</NavLink></li>
+            <li><NavLink href="" class="nav-link">⬅️ Retour Accueil</NavLink></li>
 
         }
     </ul>
 </nav>
 
-
-
 @code {
-    
-    private bool collapseNavMenu = true;
+    private bool expanded = true;
+    private void ToggleNavMenu() => expanded = !expanded;
+    private bool IsHomePage => NavManager.ToBaseRelativePath(NavManager.Uri)
+        .Split('?', '#')[0].Length == 0;
+    protected override void OnInitialized() => NavManager.LocationChanged += OnLocationChanged;
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
-
-    private record MenuItem(string Text, string Href, string Icon, NavLinkMatch Match);
-
-    private bool IsMenuOpen;
-    private bool IsHomePage => NavManager.Uri.EndsWith("/");
-
-    protected override void OnInitialized()
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
     {
-        NavManager.LocationChanged += (_, _) => StateHasChanged();
+        expanded = true;
+        _ = InvokeAsync(StateHasChanged);
     }
-
-    private void CloseMenu()
-    {
-        IsMenuOpen = false;
-    }
+    public void Dispose() => NavManager.LocationChanged -= OnLocationChanged;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    @* Copyrite https://github.com/POLLESSI *@
+@* Copyright https://github.com/POLLESSI *@

@@ -1,35 +1,12 @@
-﻿using PortFolioPolLESSIRE0Blazor.Models;
 using Microsoft.AspNetCore.Components;
-using Newtonsoft.Json;
+using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Pages.Experiences
+namespace PortFolioPolLESSIRE0Blazor.Pages.Experiences;
+
+public partial class ExperienceDetail
 {
-    public partial class ExperienceDetail
-    {
-    #nullable disable
-        [Inject]
-        public HttpClient? Client { get; set; }
-        public ExperienceModel? CurrentExperience { get; set; }
-
-        [Parameter]
-        public int Id { get; set; }
-        protected override async Task OnParametersSetAsync()
-        {
-            await GetExperiences();
-        }
-        private async Task GetExperiences()
-        {
-            using (HttpResponseMessage message = await Client.GetAsync($"api/experiences/{Id}"))
-            {
-                if (Id <= 0) return;
-                if (message.IsSuccessStatusCode)
-                {
-                    string json = await message.Content.ReadAsStringAsync();
-                    CurrentExperience = JsonConvert.DeserializeObject<ExperienceModel>(json);
-                }
-            }
-        }
-    }
+    [Parameter, EditorRequired]
+    public ExperienceModel? CurrentExperience { get; set; }
 }
 
 
@@ -66,4 +43,78 @@ namespace PortFolioPolLESSIRE0Blazor.Pages.Experiences
 
 
 
-//Copyrite https://github.com/POLLESSI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Copyright https://github.com/POLLESSI

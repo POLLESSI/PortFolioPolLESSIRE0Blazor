@@ -1,68 +1,14 @@
-﻿using PortFolioPolLESSIRE0Blazor.Models;
-using System.Net.Http.Json;
+using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Services
+namespace PortFolioPolLESSIRE0Blazor.Services;
+
+public class LanguageService(HttpClient client)
 {
-    public class LanguageService
-    {
-    #nullable disable
-        private readonly HttpClient _httpClient;
+    public Task<List<LanguageModel>> GetLanguagesAsync() =>
+        PortfolioJson.ReadAsync<LanguageModel>(client, "data/languages.json", item => item.Id);
 
-        public LanguageService(HttpClient httpClient)
-        {
-            _httpClient = httpClient;
-        }
-
-        public async Task<List<LanguageModel>> GetLanguagesAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<LanguageModel>>("api/languages");
-        }
-        public async Task<LanguageModel> GetLanguageByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<LanguageModel>($"api/lSSanguages/{id}");
-        }
-    }
+    public async Task<LanguageModel?> GetLanguageByIdAsync(int id) =>
+        (await GetLanguagesAsync()).FirstOrDefault(item => item.Id == id);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
-
-
+// Copyright https://github.com/POLLESSI

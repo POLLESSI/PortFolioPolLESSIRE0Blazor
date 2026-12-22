@@ -21,7 +21,7 @@
             @* <a href="https://docs.microsoft.com/aspnet/" target="_blank">About</a> *@
             @* <h4 class="app-title">Pol LESSIRE</h4> *@
         </header>
-        <article class="content animate-on-scroll">
+        <article class="content">
             @Body
         </article>
         
@@ -37,7 +37,7 @@
             <svg id="animated-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
                 <defs>
                     <pattern id="image-pattern" patternUnits="userSpaceOnUse" width="800" height="600">
-                        <image href="/images/background.jpg" />
+                        <image href="images/background.jpg" />
                     </pattern>
                 </defs>
                 <rect id="svg-rect" width="800" height="600" fill="url(#image-pattern)">
@@ -69,84 +69,4 @@
 
 <canvas id="geometryCanvas" width="600" height="400" style="border:1px solid #444;"></canvas>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const svg = document.getElementById("animated-svg");
-        const rect = document.getElementById("svg-rect");
-        const stop1 = document.getElementById("stop1");
-        const stop2 = document.getElementById("stop2");
-
-        // Dynamic color with tint
-        let hue = 0;
-        setInterval(() => {
-            hue = (hue + 1) % 360;
-            const color1 = `hsl(${hue}, 100%, 60%)`;
-            const color2 = `hsl(${(hue + 120) % 360}, 100%, 60%)`;
-            stop1.setAttribute("stop-color", color1);
-            stop2.setAttribute("stop-color", color2);
-        }, 50);
-
-        // Dynamic parallax based on mouse movement
-        document.addEventListener("mousemove", (e) => {
-            const x = (e.clientX / window.innerWidth - 0.5) * 20;
-            const y = (e.clientY / window.innerHeight - 0.5) * 20;
-            svg.style.transform = `rotateX(${y}deg) rotateY(${x}deg) scale(1.05)`;
-        });
-
-        // We reset if the mouse disappears
-        document.addEventListener("mouseleave", () => {
-            svg.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
-    });
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* Copyrite https://github.com/POLLESSI
- *@
+@* Copyright https://github.com/POLLESSI *@

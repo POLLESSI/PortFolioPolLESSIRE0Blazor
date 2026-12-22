@@ -3,7 +3,7 @@ name: Portfolio - Build and Deploy
 
 on:
   push:
-    branches: [master]
+    branches: [master, dev]
 
   pull_request:
     branches: [master]
@@ -48,12 +48,19 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore "$PROJECT_PATH"
 
+      - name: Validate data against Blazor models
+        run: dotnet run --project tools/CheckPortfolio -c Release -- PortFolioPolLESSIRE0Blazor/wwwroot/data
+
       - name: Build application
-        run: |
-          dotnet build "$PROJECT_PATH" \
-            --configuration Release \
-            --no-restore        
-            --output "${{ github.workspace }}/publish"
+        run: dotnet build "$PROJECT_PATH" --configuration Release --no-restore
+
+      - name: Publish Blazor WebAssembly
+        run: >-
+          dotnet publish "$PROJECT_PATH" --configuration Release
+          --no-restore --output "$GITHUB_WORKSPACE/publish"
+
+      - name: Validate published data
+        run: dotnet run --project tools/CheckPortfolio -c Release --no-build -- publish/wwwroot/data
 
       - name: Prepare GitHub Pages files
         run: |

@@ -1,89 +1,13 @@
-﻿@page "/language"
-@using PortFolioPolLESSIRE0Blazor.Models;
+@page "/language"
+@using PortFolioPolLESSIRE0Blazor.Models
 
-<span class="fas fa-certificate me-2"></span> Languages
+<PageTitle>Langues</PageTitle>
 
-<h3>Languages List</h3>
-
-<div @ref="ScrollContainerRef" @onscroll="HandleScroll" style="height: 300px; overflow-y: auto; border: 1px solid #444;">
-    <table class="table table-striped table-dark">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (LanguageModel la in Languages)
-            {
-                <tr>
-                    <td>•</td>
-                    <td>@la.Name</td>
-                    <td><button class="btn btn-sm btm-outline-info" @onclick="() => ClickInfo(la.Id)">Info</button></td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
-
-<hr />
-
-@if(SelectedId > 0)
-{
-    <div>
-        <LanguageDetail id="SelectedId"></LanguageDetail>
-    </div>
-}
-
-<hr />
-
-<script src="https://cdn.jsdelivr.net/npm/tsparticles"></script>
-
-@code {
-#nullable disable
-    private List<LanguageModel> allLanguages = new(); 
-    private List<LanguageModel> visibleLanguages = new(); 
-    private int batchSize = 5;
-    private int currentIndex = 0;
-    private ElementReference ScrollContainerRef;
-
-    protected override void OnInitialized()
-    {
-        for (int i = 1; i <= 50; i++)
-        {
-            allLanguages.Add(new LanguageModel { Id = i, Name = $"Language {i}" });
-        }
-
-        LoadMoreItems();
-    }
-
-    private void LoadMoreItems()
-    {
-        var nextItems = allLanguages.Skip(currentIndex).Take(batchSize);
-        visibleLanguages.AddRange(nextItems);
-        currentIndex += batchSize;
-    }
-
-    private async Task HandleScroll()
-    {
-        var scrollTop = await JS.InvokeAsync<int>("getScrollTop", ScrollContainerRef);
-        var scrollHeight = await JS.InvokeAsync<int>("getScrollHeight", ScrollContainerRef);
-        var clientHeight = await JS.InvokeAsync<int>("getClientHeight", ScrollContainerRef);
-
-        if (scrollTop + clientHeight >= scrollHeight - 5)
-        {
-            if (currentIndex < allLanguages.Count)
-            {
-                LoadMoreItems();
-                StateHasChanged();
-            }
-        }
-    }
-
-    [Inject]
-    private IJSRuntime JS { get; set; }
-}
+<PortfolioTable TItem="LanguageModel" Title="Langues" Column="Langue" LoadRows="@Service.GetLanguagesAsync" Label="@(row => row.Name)">
+    <Detail Context="item">
+        <LanguageDetail CurrentLanguage="@item" />
+    </Detail>
+</PortfolioTable>
 
 
 
@@ -118,5 +42,83 @@
 
 
 
-@* Copyrite https://github.com/POLLESSI *@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* Copyright https://github.com/POLLESSI *@

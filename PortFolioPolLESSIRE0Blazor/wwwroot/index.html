@@ -48,12 +48,12 @@
     <div class="svg-background">
         <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
             <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop id="stop1" offset="0%" stop-color="#00fff7" />
-                    <stop id="stop2" offset="100%" stop-color="#ff00ff" />
+                <linearGradient id="shell-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00fff7" />
+                    <stop offset="100%" stop-color="#ff00ff" />
                 </linearGradient>
             </defs>
-            <rect width="800" height="600" fill="url(#gradient)">
+            <rect width="800" height="600" fill="url(#shell-gradient)">
                 <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="60s" repeatCount="indefinite" />
             </rect>
         </svg>
@@ -87,7 +87,7 @@
     <!-- Scripts JS personnalisés -->
     <script src="js/parallax.js"></script> <!-- Appelé via JSInterop -->
     <script src="js/scroll.js" defer></script>
-    <script src="js/animatedBackground.js" defer></script>
+    <script src="js/animatedBackground.js"></script>
     <script src="js/scrollInterop.js" defer></script>
 
     <!-- Animate on scroll -->

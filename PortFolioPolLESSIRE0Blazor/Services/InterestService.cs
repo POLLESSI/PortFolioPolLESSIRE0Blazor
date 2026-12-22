@@ -1,75 +1,14 @@
-﻿using System.Net.Http.Json;
 using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Services
+namespace PortFolioPolLESSIRE0Blazor.Services;
+
+public class InterestService(HttpClient client)
 {
-    public class InterestService
-    {
-    #nullable disable
-        private readonly HttpClient _httpClient;
+    public Task<List<InterestModel>> GetInterestsAsync() =>
+        PortfolioJson.ReadAsync<InterestModel>(client, "data/interests.json", item => item.Id);
 
-        public InterestService(HttpClient httpClient)
-        {
-            _httpClient = httpClient;
-        }
-
-        public async Task<List<InterestModel>> GetInterestsAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<InterestModel>>("api/interests");
-        }
-        public async Task<InterestModel> GetInterestByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<InterestModel>($"api/interests/{id}");
-        }
-    }
+    public async Task<InterestModel?> GetInterestByIdAsync(int id) =>
+        (await GetInterestsAsync()).FirstOrDefault(item => item.Id == id);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
-
-
+// Copyright https://github.com/POLLESSI

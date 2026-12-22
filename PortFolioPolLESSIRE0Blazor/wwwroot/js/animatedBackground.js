@@ -3,7 +3,8 @@
     const stop1 = document.getElementById("stop1");
     const stop2 = document.getElementById("stop2");
 
-    if (!svg || !stop1 || !stop2) return;
+    if (!svg || !stop1 || !stop2 || svg.dataset.ready) return;
+    svg.dataset.ready = "true";
 
     // Animation des couleurs
     let hue = 0;
@@ -30,7 +31,7 @@
     document.addEventListener("scroll", () => {
         const scrollY = window.scrollY;
         const intensity = Math.min(scrollY / 1000, 1); // max 1
-        svg.style.transform += ` scale(${1 + intensity * 0.05})`;
+        svg.style.transform = ` scale(${1 + intensity * 0.05})`;
     });
 };
 

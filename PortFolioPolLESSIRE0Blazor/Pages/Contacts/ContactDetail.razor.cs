@@ -1,35 +1,12 @@
-﻿using PortFolioPolLESSIRE0Blazor.Models;
 using Microsoft.AspNetCore.Components;
-using Newtonsoft.Json;
+using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Pages.Contacts
+namespace PortFolioPolLESSIRE0Blazor.Pages.Contacts;
+
+public partial class ContactDetail
 {
-    public partial class ContactDetail 
-    {
-    #nullable disable
-        [Inject]
-        public HttpClient? Client { get; set; }
-        public ContactModel? CurrentContact { get; set; }
-
-        [Parameter]
-        public int Id { get; set; }
-        protected override async Task OnParametersSetAsync()
-        {
-            await GetContacts();
-        }
-        private async Task GetContacts()
-        {
-            if (Id <= 0) return;
-            using (HttpResponseMessage message = await Client.GetAsync($"api/contacts/{Id}"))
-            {
-                if (message.IsSuccessStatusCode)
-                {
-                    string json = await message.Content.ReadAsStringAsync();
-                    CurrentContact = JsonConvert.DeserializeObject<ContactModel>(json);
-                }
-            }
-        }
-    }
+    [Parameter, EditorRequired]
+    public ContactModel? CurrentContact { get; set; }
 }
 
 
@@ -59,4 +36,87 @@ namespace PortFolioPolLESSIRE0Blazor.Pages.Contacts
 
 
 
-//Copyrite https://github.com/POLLESSI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Copyright https://github.com/POLLESSI

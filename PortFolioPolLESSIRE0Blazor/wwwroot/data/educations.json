@@ -1,3 +1,20 @@
-{
-
-}
+[
+  {
+    "Id": 1,
+    "School": "Ecole gardienne de Bambois",
+    "Degree": "Ecole Gardienne",
+    "FieldOfStudy": "",
+    "Description": "",
+    "StartDate": "1973-09-03",
+    "EndDate": "1976-06-30"
+  },
+  {
+    "Id": 2,
+    "School": "Institut St Feuillen Fosses-La-Ville",
+    "Degree": "Ecole Primaire",
+    "FieldOfStudy": "Ecole primaire",
+    "Description": "",
+    "StartDate": "1976-09-01",
+    "EndDate": "1983-06-30"
+  }
+]

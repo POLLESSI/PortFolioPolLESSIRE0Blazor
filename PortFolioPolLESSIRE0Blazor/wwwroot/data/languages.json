@@ -1,3 +1,17 @@
-{
-
-}
+[
+  {
+    "Id": 1,
+    "Name": "French",
+    "Level": "Native Language"
+  },
+  {
+    "Id": 2,
+    "Name": "English",
+    "Level": "Professional"
+  },
+  {
+    "Id": 3,
+    "Name": "Dutch",
+    "Level": "Basic Knowledge"
+  }
+]

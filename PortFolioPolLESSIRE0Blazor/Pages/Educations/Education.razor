@@ -1,89 +1,13 @@
-﻿@page "/education"
-@using PortFolioPolLESSIRE0Blazor.Models;
+@page "/education"
+@using PortFolioPolLESSIRE0Blazor.Models
 
-<span class="fas fa-certificate me-2"></span> Educations
+<PageTitle>Formations</PageTitle>
 
-<h3>Educations List</h3>
-
-<div @ref="ScrollContainerRef" @onscroll="HandleScroll" style="height: 300px; overflow-y: auto; border: 1px solid #444;">
-    <table class="table table-striped table-dark">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (EducationModel ed in Educations)
-            {
-                <tr>
-                    <td>•</td>
-                    <td>@ed.School</td>
-                    <td><button class="btn btn-sm btm-outline-info" @onclick="() => ClickInfo(ed.Id)">Info</button></td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
-
-<hr />
-
-@if(SelectedId > 0)
-{
-    <div class="draggable-container detail-wrapper">
-        <EducationDetail id="SelectedId"></EducationDetail>
-    </div>
-}
-
-<hr />
-
-<script src="https://cdn.jsdelivr.net/npm/tsparticles"></script>
-
-@code {
-    #nullable disable
-    private List<EducationModel> allEducations = new(); 
-    private List<EducationModel> visibleEducations = new(); 
-    private int batchSize = 5;
-    private int currentIndex = 0;
-    private ElementReference ScrollContainerRef;
-
-    protected override void OnInitialized()
-    {
-        for (int i = 1; i <= 50; i++)
-        {
-            allEducations.Add(new EducationModel { Id = i, School = $"Education {i}" });
-        }
-
-        LoadMoreItems();
-    }
-
-    private void LoadMoreItems()
-    {
-        var nextItems = allEducations.Skip(currentIndex).Take(batchSize);
-        visibleEducations.AddRange(nextItems);
-        currentIndex += batchSize;
-    }
-
-    private async Task HandleScroll()
-    {
-        var scrollTop = await JS.InvokeAsync<int>("getScrollTop", ScrollContainerRef);
-        var scrollHeight = await JS.InvokeAsync<int>("getScrollHeight", ScrollContainerRef);
-        var clientHeight = await JS.InvokeAsync<int>("getClientHeight", ScrollContainerRef);
-
-        if (scrollTop + clientHeight >= scrollHeight - 5)
-        {
-            if (currentIndex < allEducations.Count)
-            {
-                LoadMoreItems();
-                StateHasChanged();
-            }
-        }
-    }
-
-    [Inject]
-    private IJSRuntime JS { get; set; }
-}
+<PortfolioTable TItem="EducationModel" Title="Formations" Column="Établissement" LoadRows="@Service.GetEducationsAsync" Label="@(row => row.School)">
+    <Detail Context="item">
+        <EducationDetail CurrentEducation="@item" />
+    </Detail>
+</PortfolioTable>
 
 
 
@@ -115,4 +39,67 @@
 
 
 
-@* Copyrite https://github.com/POLLESSI *@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* Copyright https://github.com/POLLESSI *@
