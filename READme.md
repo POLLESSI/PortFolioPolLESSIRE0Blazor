@@ -34,20 +34,39 @@ _ 🌍 **Interests**: Geology, Astronomy, Computer Science, Cybersecurity, Mecha
 
 ---
 
+
 ## 🚀 Deployment
 
-This portfolio is hosted for free on [GitHub Pages / Azure Static Web Apps / Netlify - adapt as you wish], accessible here:
-👉 **[Lien vers le site en ligne]**
+This professional portfolio is built with Blazor WebAssembly
+and .NET 10 LTS.
 
----
+The frontend is deployed on GitHub Pages using an automated
+GitHub Actions CI/CD pipeline.
+
+🌐 **Live portfolio:**
+
+[Pol LESSIRE - Software Engineering Portfolio](https://pollessi.github.io/PortFolioPolLESSIRE0Blazor/)
+
+### Source code
+
+- [Blazor WebAssembly Frontend](https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor)
+- [ASP.NET Core Web API](https://github.com/POLLESSI/PortFolioPolLESSIRE0)
+
+### Build and Deployment
+
+[GitHub Actions](https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor/actions)
+
+[![Build and Deploy](https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor/actions/workflows/deploy.yml/badge.svg)](https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor/actions/workflows/deploy.yml)
 
 ## 🛠️ How to run it locally
 
 ```bash
-git clone https://github.com/ton-utilisateur/mon-portfolio-blazor.git
-cd my-blazor-portfolio
+git clone https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor.git
+cd PortFolioPolLESSIRE0Blazor
+dotnet restore
 dotnet build
-dotnet run
+dotnet run --project PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.csproj
+```
 
 🤝 Contact
 📫 Email : lessirepol@gmail.com
