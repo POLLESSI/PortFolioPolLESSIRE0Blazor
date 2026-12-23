@@ -9,7 +9,7 @@ var options = new JsonSerializerOptions
 };
 int total = 0, errors = 0;
 void Check<T>(string name, Func<T, int> id, Func<T, string?> label,
-              Func<T, bool>? validDates = null) where T : class
+              Func<T, bool>? validFields = null) where T : class
 {
     try
     {
@@ -24,8 +24,8 @@ void Check<T>(string name, Func<T, int> id, Func<T, string?> label,
                 throw new InvalidDataException($"Fiche {i+1}, Id absent, invalide ou dupliqué.");
             if (string.IsNullOrWhiteSpace(label(row)))
                 throw new InvalidDataException($"Fiche {id(row)}, libellé absent.");
-            if (validDates != null && !validDates(row))
-                throw new InvalidDataException($"Fiche {id(row)}, dates absentes ou inversées.");
+            if (validFields != null && !validFields(row))
+                throw new InvalidDataException($"Fiche {id(row)}, vérifier les dates, le domaine de compétence ou le lien HTTPS.");
         }
         total += rows.Count;
         Console.WriteLine($"{name}.json  {rows.Count} fiche(s)");
@@ -36,8 +36,10 @@ void Check<T>(string name, Func<T, int> id, Func<T, string?> label,
         Console.Error.WriteLine($"{name}.json — {e.Message}");
     }
 }
-Check<ProjectModel>("projects", x => x.Id, x => x.Name, x => x.StartDate != default && x.EndDate >= x.StartDate);
-Check<SkillModel>("skills", x => x.Id, x => x.Name);
+Check<ProjectModel>("projects", x => x.Id, x => x.Name, x => (!x.StartDate.HasValue || x.StartDate.Value != default)
+    && (!x.EndDate.HasValue || (x.StartDate.HasValue && x.EndDate.Value >= x.StartDate.Value))
+    && (string.IsNullOrWhiteSpace(x.URL) || (Uri.TryCreate(x.URL, UriKind.Absolute, out var u) && u.Scheme == "https")));
+Check<SkillModel>("skills", x => x.Id, x => x.Name, x => !string.IsNullOrWhiteSpace(x.Level));
 Check<ExperienceModel>("experiences", x => x.Id, x => x.Company, x => x.StartDate != default && x.EndDate >= x.StartDate);
 Check<LanguageModel>("languages", x => x.Id, x => x.Name);
 Check<EducationModel>("educations", x => x.Id, x => x.School, x => x.StartDate != default && x.EndDate >= x.StartDate);

@@ -1,89 +1,20 @@
 @typeparam TItem where TItem : class
-@using System.IO
-
-<h3>@Title</h3>
-
-@if (_loading)
-{
-    <p role="status">Chargement…</p>
-}
-else if (_error is not null)
-{
-    <p role="alert">@_error</p>
-    <button type="button" @onclick="ReadRowsAsync">Réessayer</button>
-}
-else if (_rows.Count == 0)
-{
-    <p role="status">Aucune donnée dans ce fichier.</p>
-}
-else
-{
-    <div style="max-height: 22rem; overflow: auto;">
-        <table class="table table-striped table-dark" aria-label="@Title">
-            <thead>
-                <tr><th scope="col">@Column</th><th scope="col">Détails</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var row in _rows)
-                {
-                    <tr @key="row">
-                        <td>@Label(row)</td>
-                        <td>
-                            <button type="button" class="btn btn-sm btn-outline-info"
-                                    @onclick="() => Select(row)">Info</button>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-
-    @if (_selected is { } selected)
-    {
-        <section aria-live="polite">
-            @Detail(selected)
-        </section>
-    }
-}
-
+<h1>@Title</h1>
+<DataSection T="TItem" Load="LoadRows" Context="rows">
+    <section class="entries" aria-label="@Column">
+        @foreach (var row in rows)
+        {
+            <details @key="row" name="fiche">
+                <summary>@Label(row)</summary>
+                <div class="detail">@Detail(row)</div>
+            </details>
+        }
+    </section>
+</DataSection>
 @code {
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter, EditorRequired] public string Column { get; set; } = "";
     [Parameter, EditorRequired] public Func<Task<List<TItem>>> LoadRows { get; set; } = default!;
     [Parameter, EditorRequired] public Func<TItem, string?> Label { get; set; } = default!;
     [Parameter, EditorRequired] public RenderFragment<TItem> Detail { get; set; } = default!;
-
-    private List<TItem> _rows = new();
-    private TItem? _selected;
-    private bool _loading;
-    private string? _error;
-
-    protected override Task OnInitializedAsync() => ReadRowsAsync();
-
-    private void Select(TItem row) => _selected = row;
-
-    private async Task ReadRowsAsync()
-    {
-        _loading = true;
-        _error = null;
-        _selected = null;
-        try
-        {
-            _rows = await LoadRows();
-        }
-        catch (InvalidDataException ex)
-        {
-            _error = ex.Message;
-            Console.Error.WriteLine(ex);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException)
-        {
-            _error = $"Impossible de charger les données de la rubrique « {Title} ». Vérifie le serveur et le réseau.";
-            Console.Error.WriteLine(ex);
-        }
-        finally
-        {
-            _loading = false;
-        }
-    }
 }

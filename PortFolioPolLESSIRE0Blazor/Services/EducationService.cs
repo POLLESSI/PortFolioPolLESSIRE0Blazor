@@ -2,10 +2,10 @@ using PortFolioPolLESSIRE0Blazor.Models;
 
 namespace PortFolioPolLESSIRE0Blazor.Services;
 
-public class EducationService(HttpClient client)
+public class EducationService(PortfolioSource source)
 {
     public Task<List<EducationModel>> GetEducationsAsync() =>
-        PortfolioJson.ReadAsync<EducationModel>(client, "data/educations.json", item => item.Id);
+        source.ReadAsync<EducationModel>("educations", item => item.Id);
 
     public async Task<EducationModel?> GetEducationByIdAsync(int id) =>
         (await GetEducationsAsync()).FirstOrDefault(item => item.Id == id);

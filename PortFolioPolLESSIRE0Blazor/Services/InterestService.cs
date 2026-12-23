@@ -2,10 +2,10 @@ using PortFolioPolLESSIRE0Blazor.Models;
 
 namespace PortFolioPolLESSIRE0Blazor.Services;
 
-public class InterestService(HttpClient client)
+public class InterestService(PortfolioSource source)
 {
     public Task<List<InterestModel>> GetInterestsAsync() =>
-        PortfolioJson.ReadAsync<InterestModel>(client, "data/interests.json", item => item.Id);
+        source.ReadAsync<InterestModel>("interests", item => item.Id);
 
     public async Task<InterestModel?> GetInterestByIdAsync(int id) =>
         (await GetInterestsAsync()).FirstOrDefault(item => item.Id == id);

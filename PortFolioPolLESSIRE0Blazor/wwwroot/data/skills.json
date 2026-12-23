@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "Id": 1,
+    "Name": "C# et ASP.NET Core",
+    "Level": "Backend",
+    "Description": "Je développe des API REST et sépare les règles métier, la persistance et les contrôleurs."
+  },
+  {
+    "Id": 2,
+    "Name": "Architecture logicielle",
+    "Level": "Conception",
+    "Description": "Sur OutZen, j’ai séparé les lectures et les commandes avec CQRS et organisé les dépendances selon les principes de la Clean Architecture."
+  },
+  {
+    "Id": 3,
+    "Name": "SQL Server et Dapper",
+    "Level": "Données",
+    "Description": "Je conçois les tables et les index, écris les requêtes paramétrées et contrôle les doublons à l’import."
+  },
+  {
+    "Id": 4,
+    "Name": "Blazor WebAssembly",
+    "Level": "Interface",
+    "Description": "Je crée des composants Razor réutilisables et les relie aux API via HttpClient et au navigateur via JS interop."
+  },
+  {
+    "Id": 5,
+    "Name": "Sécurité des API",
+    "Level": "Cybersécurité",
+    "Description": "Je protège les opérations sensibles par authentification JWT et contrôle des rôles. Je limite la fréquence des requêtes et journalise les événements."
+  },
+  {
+    "Id": 6,
+    "Name": "SignalR",
+    "Level": "Temps réel",
+    "Description": "Je diffuse les changements de météo et d’affluence aux clients connectés à OutZen."
+  },
+  {
+    "Id": 7,
+    "Name": "Python et FastAPI",
+    "Level": "Analyse",
+    "Description": "Je prépare des séries de prix avec pandas et calcule des indicateurs pour EconomicTrendsPolLESSIRE."
+  },
+  {
+    "Id": 8,
+    "Name": "Angular et TypeScript",
+    "Level": "Interface",
+    "Description": "Je développe des interfaces à composants autonomes et consomme des API REST."
+  },
+  {
+    "Id": 9,
+    "Name": "Intégration de modèles IA",
+    "Level": "Intelligence artificielle",
+    "Description": "J’intègre des modèles de langage aux services de suggestion et travaille avec Ollama et Mistral en local."
+  },
+  {
+    "Id": 10,
+    "Name": "Git et GitHub Actions",
+    "Level": "Livraison",
+    "Description": "Je travaille par branches, résous les conflits et automatise la validation des données et la publication Blazor."
+  }
+]

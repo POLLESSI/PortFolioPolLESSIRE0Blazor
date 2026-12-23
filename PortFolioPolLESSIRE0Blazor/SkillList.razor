@@ -1,0 +1,26 @@
+@using PortFolioPolLESSIRE0Blazor.Models
+@inject PortFolioPolLESSIRE0Blazor.Services.SkillService Skills
+<DataSection T="SkillModel" Load="Skills.GetSkillsAsync" Context="rows">
+    @if (Compact)
+    {
+        <div class="tags">
+            @foreach (var row in rows) { <a href="skill">@row.Name</a> }
+        </div>
+    }
+    else
+    {
+        <div class="cards">
+            @foreach (var row in rows)
+            {
+                <article class="card copy">
+                    <p class="eyebrow">@row.Level</p>
+                    <h3>@row.Name</h3>
+                    <p>@row.Description</p>
+                </article>
+            }
+        </div>
+    }
+</DataSection>
+@code {
+    [Parameter] public bool Compact { get; set; }
+}

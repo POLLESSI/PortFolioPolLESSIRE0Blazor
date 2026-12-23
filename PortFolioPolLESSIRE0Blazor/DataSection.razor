@@ -1,0 +1,30 @@
+@typeparam T where T : class
+@if (busy) { <p role="status">Chargement…</p> }
+else if (error is not null)
+{
+    <p role="alert">@error</p>
+    <button class="outline" type="button" @onclick="Read">Réessayer</button>
+}
+else if (rows.Count == 0) { <p role="status">Cette rubrique sera bientôt complétée.</p> }
+else { @ChildContent(rows) }
+
+@code {
+    [Parameter, EditorRequired] public Func<Task<List<T>>> Load { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment<List<T>> ChildContent { get; set; } = default!;
+    private List<T> rows = [];
+    private bool busy;
+    private string? error;
+    protected override Task OnInitializedAsync() => Read();
+    private async Task Read()
+    {
+        busy = true;
+        error = null;
+        try { rows = await Load(); }
+        catch (System.IO.InvalidDataException ex) { error = ex.Message; }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.IO.IOException)
+        {
+            error = "Données indisponibles. Vérifie la connexion et la configuration de la source.";
+        }
+        finally { busy = false; }
+    }
+}

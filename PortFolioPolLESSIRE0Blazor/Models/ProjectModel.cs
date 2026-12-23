@@ -1,4 +1,4 @@
-﻿namespace PortFolioPolLESSIRE0Blazor.Models
+namespace PortFolioPolLESSIRE0Blazor.Models
 {
     public class ProjectModel
     {
@@ -7,38 +7,9 @@
         public string Name { get; set; }
         public string Description { get; set; }
         public string URL { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
+//Copyright https://github.com/POLLESSI

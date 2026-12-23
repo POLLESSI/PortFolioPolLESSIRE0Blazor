@@ -2,10 +2,10 @@ using PortFolioPolLESSIRE0Blazor.Models;
 
 namespace PortFolioPolLESSIRE0Blazor.Services;
 
-public class LanguageService(HttpClient client)
+public class LanguageService(PortfolioSource source)
 {
     public Task<List<LanguageModel>> GetLanguagesAsync() =>
-        PortfolioJson.ReadAsync<LanguageModel>(client, "data/languages.json", item => item.Id);
+        source.ReadAsync<LanguageModel>("languages", item => item.Id);
 
     public async Task<LanguageModel?> GetLanguageByIdAsync(int id) =>
         (await GetLanguagesAsync()).FirstOrDefault(item => item.Id == id);

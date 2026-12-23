@@ -3,117 +3,14 @@
 
 <PageTitle>Contacts</PageTitle>
 
-<PortfolioTable TItem="ContactModel" Title="Contacts" Column="Nom" LoadRows="@Service.GetContactsAsync" Label="@(row => row.Name)">
-    <Detail Context="item">
-        <ContactDetail CurrentContact="@item" />
-    </Detail>
-</PortfolioTable>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* Copyright https://github.com/POLLESSI *@
+<h1>Me contacter</h1>
+<p class="lede">Pour discuter d’une mission ou d’un projet, retrouve-moi sur <a href="https://github.com/POLLESSI">GitHub →</a>.</p>
+<DataSection T="ContactModel" Load="Service.GetContactsAsync" Context="rows">
+    @foreach (var me in rows.Where(row => string.Equals(row.Name?.Trim(), "Pol Lessire", StringComparison.OrdinalIgnoreCase)).Take(1))
+    {
+        @if (System.Net.Mail.MailAddress.TryCreate(me.Email, out var address) && address.Address == me.Email)
+        {
+            <a class="primary" href="@("mailto:" + Uri.EscapeDataString(address.Address).Replace("%40", "@"))">Envoyer un e-mail →</a>
+        }
+    }
+</DataSection>

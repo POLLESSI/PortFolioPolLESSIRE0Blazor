@@ -51,6 +51,12 @@ jobs:
       - name: Validate data against Blazor models
         run: dotnet run --project tools/CheckPortfolio -c Release -- PortFolioPolLESSIRE0Blazor/wwwroot/data
 
+      - name: Limit contacts in the Pages build
+        run: |
+          file=PortFolioPolLESSIRE0Blazor/wwwroot/data/contacts.json
+          jq '[.[] | select(.Id == 1 and (.Name | ascii_downcase) == "pol lessire") | {Id, Name, Email, Phone: ""}]' "$file" > "$RUNNER_TEMP/public-contact.json"
+          cp "$RUNNER_TEMP/public-contact.json" "$file"
+
       - name: Build application
         run: dotnet build "$PROJECT_PATH" --configuration Release --no-restore
 
