@@ -1,64 +1,14 @@
-﻿using System.Net.Http.Json;
 using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Services
+namespace PortFolioPolLESSIRE0Blazor.Services;
+
+public class ExperienceService(PortfolioSource source)
 {
-    public class ExperienceService
-    {
-    #nullable disable
-        private readonly HttpClient _httpClient;
+    public Task<List<ExperienceModel>> GetExperiencesAsync() =>
+        source.ReadAsync<ExperienceModel>("experiences", item => item.Id);
 
-        public ExperienceService(HttpClient httpClient)
-        {
-            _httpClient = httpClient;
-        }
-
-        public async Task<List<ExperienceModel>> GetExperiencesAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ExperienceModel>>("api/experiences");
-        }
-        public async Task<ExperienceModel> GetExperienceByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<ExperienceModel>($"api/experiences/{id}");
-        }
-    }
+    public async Task<ExperienceModel?> GetExperienceByIdAsync(int id) =>
+        (await GetExperiencesAsync()).FirstOrDefault(item => item.Id == id);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
-
+// Copyright https://github.com/POLLESSI

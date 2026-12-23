@@ -1,0 +1,61 @@
+@page "/references"
+@using PortFolioPolLESSIRE0Blazor.Models
+@using PortFolioPolLESSIRE0Blazor.Enums
+@using PortFolioPolLESSIRE0Blazor.Services
+@inject ContactService Service
+
+<PageTitle>Références | Pol Lessire</PageTitle>
+<h1>Références</h1>
+<p class="lede">Retrouvez les coordonnées des établissements où j’ai étudié, suivi une formation ou travaillé.</p>
+<DataSection T="ContactModel" Load="LoadReferences" Context="rows">
+    @foreach (var category in rows.GroupBy(x => x.Type))
+    {
+        <section class="ref-group">
+            <h2>@Heading(category.Key)</h2>
+            <ul class="ref-list">
+                @foreach (var item in category)
+                {
+                    <li @key="item.Id">
+                        <h3>@item.Name</h3>
+                        @if (item.Status == OrganizationStatus.CeasedActivity)
+                        {
+                            <p class="ref-closed">Activité cessée</p>
+                        }
+                        else
+                        {
+                            @if (PublicContacts.TelephoneLink(item.Phone) is string phone)
+                            {
+                                <a href="@phone">@item.Phone</a>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Email))
+                            {
+                                <a href="@MailLink(item.Email)">@item.Email</a>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Website))
+                            {
+                                <a href="@item.Website">Site officiel de @item.Name ↗</a>
+                            }
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</DataSection>
+<p class="ref-link"><a href="contact">Me contacter →</a></p>
+
+@code {
+    private async Task<List<ContactModel>> LoadReferences() =>
+        (await Service.GetPublicContactsAsync()).Where(x => x.Id != 1).ToList();
+
+    private static string MailLink(string email) =>
+        "mailto:" + Uri.EscapeDataString(email).Replace("%40", "@");
+
+    private static string Heading(ContactType type) => type switch
+    {
+        ContactType.TrainingCenter => "Centres de formation",
+        ContactType.School => "Établissements scolaires",
+        ContactType.Employer => "Employeurs",
+        _ => "Autres établissements"
+    };
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "Id": 1,
+    "Name": "OutZen",
+    "Description": "Quand un lieu est saturé, OutZen suggère une sortie à proximité selon la météo, le trafic et l’affluence. J’ai conçu l’architecture, la base SQL Server et l’API qui diffuse les mises à jour en temps réel avec SignalR.",
+    "URL": "https://github.com/POLLESSI/Citizenhackathon2025.API",
+    "StartDate": null,
+    "EndDate": null
+  },
+  {
+    "Id": 2,
+    "Name": "EconomicTrendsPolLESSIRE",
+    "Description": "Je développe une API .NET qui collecte des cours de marché et calcule des indicateurs comme le RSI et les moyennes mobiles. SQL Server conserve les séries de prix pour comparer les résultats dans le temps.",
+    "URL": "https://github.com/POLLESSI/EconomicTrendsPolLESSIRE.API",
+    "StartDate": null,
+    "EndDate": null
+  }
+]

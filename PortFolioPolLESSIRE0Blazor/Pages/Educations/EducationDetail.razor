@@ -1,61 +1,23 @@
-﻿<h3>Education Detail</h3>
-
-@if (CurrentEducation is not null)
+@if (CurrentEducation is { } item)
 {
-    <div class="detail-container">
-        <p>School : @CurrentEducation.School</p>
-        <p>Degree : @CurrentEducation.Degree</p>
-        <p>FieldOfStudy : @CurrentEducation.FieldOfStudy</p>
-        <p>StartDate : @CurrentEducation.StartDate</p>
-        <p>EndDate : @CurrentEducation.EndDate</p>
-        <p>Description : @CurrentEducation.Description</p>
-    </div> 
+    @if (!string.IsNullOrWhiteSpace(item.Degree))
+    {
+        <p><strong>Diplôme</strong> @item.Degree</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(item.FieldOfStudy))
+    {
+        <p><strong>Domaine</strong> @item.FieldOfStudy</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(item.Description))
+    {
+        <p><strong>Description</strong> @item.Description</p>
+    }
+    @if (item.StartDate != default)
+    {
+        <p><strong>Début</strong> @item.StartDate.ToString("dd/MM/yyyy")</p>
+    }
+    @if (item.EndDate != default)
+    {
+        <p><strong>Fin</strong> @item.EndDate.ToString("dd/MM/yyyy")</p>
+    }
 }
-else
-{
-    <p>Loading Education details...</p>
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* Copyrite https://github.com/POLLESSI *@

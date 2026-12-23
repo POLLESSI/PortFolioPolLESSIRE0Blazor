@@ -1,40 +1,3 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# This workflow will build, test, sign and package a WPF or Windows Forms desktop application
-# built on .NET Core.
-# To learn how to migrate your existing application to .NET Core,
-# refer to https://docs.microsoft.com/en-us/dotnet/desktop-wpf/migration/convert-project-from-net-framework
-#
-# To configure this workflow:
-#
-# 1. Configure environment variables
-# GitHub sets default environment variables for every workflow run.
-# Replace the variables relative to your project in the "env" section below.
-#
-# 2. Signing
-# Generate a signing certificate in the Windows Application
-# Packaging Project or add an existing signing certificate to the project.
-# Next, use PowerShell to encode the .pfx file using Base64 encoding
-# by running the following Powershell script to generate the output string:
-#
-# $pfx_cert = Get-Content '.\SigningCertificate.pfx' -Encoding Byte
-# [System.Convert]::ToBase64String($pfx_cert) | Out-File 'SigningCertificate_Encoded.txt'
-#
-# Open the output file, SigningCertificate_Encoded.txt, and copy the
-# string inside. Then, add the string to the repo as a GitHub secret
-# and name it "Base64_Encoded_Pfx."
-# For more information on how to configure your signing certificate for
-# this workflow, refer to https://github.com/microsoft/github-actions-for-desktop-apps#signing
-#
-# Finally, add the signing certificate password to the repo as a secret and name it "Pfx_Key".
-# See "Build the Windows Application Packaging project" below to see how the secret is used.
-#
-# For more information on GitHub Actions, refer to https://github.com/features/actions
-# For a complete CI/CD sample to get started with GitHub Action workflows for Desktop Applications,
-# refer to https://github.com/microsoft/github-actions-for-desktop-apps
 
 name: Portfolio - Build and Deploy
 
@@ -62,11 +25,10 @@ jobs:
   build:
     name: Build and verify
     runs-on: ubuntu-latest
-
     env:
       PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
-    steps:
 
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -75,16 +37,42 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Display .NET information
+        run: dotnet --info
+
+      - name: Configure application base path
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+
+          sed -i "s|^[[:space:]]*<base href=\"[^\"]*\" */>|    <base href=\"/${REPO_NAME}/\" />|" \
+            PortFolioPolLESSIRE0Blazor/wwwroot/index.html
+
       - name: Restore dependencies
         run: dotnet restore "$PROJECT_PATH"
 
-      - name: Build application
+      - name: Validate data against Blazor models
+        run: dotnet run --project tools/CheckPortfolio -c Release -- PortFolioPolLESSIRE0Blazor/wwwroot/data
+
+      - name: Verify ML-DSA-87 and prepare public data
         run: |
-          dotnet build "$PROJECT_PATH" \
-            --configuration Release \
-            --no-restore
-            - name: Publish Blazor WebAssembly
-            --output "${{ github.workspace }}/publish"
+          dotnet restore tools/PortfolioSignature --locked-mode
+          dotnet build tools/PortfolioSignature -c Release --no-restore
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- test
+          data=PortFolioPolLESSIRE0Blazor/wwwroot/data
+          temp="$RUNNER_TEMP/portfolio-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- prepare "$data" security/portfolio.mldsa.json "$temp"
+          cp "$temp"/*.json "$data/"
+
+      - name: Build application
+        run: dotnet build "$PROJECT_PATH" --configuration Release --no-restore
+
+      - name: Publish Blazor WebAssembly
+        run: >-
+          dotnet publish "$PROJECT_PATH" --configuration Release
+          --no-restore --output "$GITHUB_WORKSPACE/publish"
+
+      - name: Validate published data
+        run: dotnet run --project tools/CheckPortfolio -c Release --no-build -- publish/wwwroot/data
 
       - name: Prepare GitHub Pages files
         run: |
@@ -99,23 +87,27 @@ jobs:
 
           cp publish/wwwroot/index.html publish/wwwroot/404.html
           touch publish/wwwroot/.nojekyll
-          
+
+      - name: Verify signed data in the Pages output
+        run: |
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- published publish/wwwroot/data security/portfolio.mldsa.json
+          cp security/portfolio.mldsa.json publish/wwwroot/portfolio.mldsa.json
+
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: publish/wwwroot
 
   deploy:
     name: Deploy to production
-
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
 
     needs: build
-
     runs-on: ubuntu-latest
 
     permissions:
+      contents: read
       pages: write
       id-token: write
 
@@ -124,7 +116,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

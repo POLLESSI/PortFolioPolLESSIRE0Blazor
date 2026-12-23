@@ -1,0 +1,20 @@
+@typeparam TItem where TItem : class
+<h1>@Title</h1>
+<DataSection T="TItem" Load="LoadRows" Context="rows">
+    <section class="entries" aria-label="@Column">
+        @foreach (var row in rows)
+        {
+            <details @key="row" name="fiche">
+                <summary>@Label(row)</summary>
+                <div class="detail">@Detail(row)</div>
+            </details>
+        }
+    </section>
+</DataSection>
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Column { get; set; } = "";
+    [Parameter, EditorRequired] public Func<Task<List<TItem>>> LoadRows { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<TItem, string?> Label { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment<TItem> Detail { get; set; } = default!;
+}

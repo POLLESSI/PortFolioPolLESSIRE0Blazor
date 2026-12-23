@@ -7,10 +7,11 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-builder.Services.AddScoped(sp => new HttpClient 
+builder.Services.AddScoped(sp => new HttpClient
 {
     BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
 });
+builder.Services.AddScoped<PortfolioSource>();
 builder.Services.AddScoped<CertificationService>();
 builder.Services.AddScoped<ContactService>();
 builder.Services.AddScoped<EducationService>();
@@ -22,57 +23,4 @@ builder.Services.AddScoped<SkillService>();
 
 await builder.Build().RunAsync();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
+//Copyright https://github.com/POLLESSI

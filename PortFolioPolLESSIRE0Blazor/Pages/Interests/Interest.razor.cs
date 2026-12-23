@@ -1,44 +1,11 @@
-﻿using PortFolioPolLESSIRE0Blazor.Models;
 using Microsoft.AspNetCore.Components;
-using Newtonsoft.Json;
-using Microsoft.AspNetCore.SignalR.Client;
-using System.Text.Json.Serialization;
 using PortFolioPolLESSIRE0Blazor.Services;
 
-namespace PortFolioPolLESSIRE0Blazor.Pages.Interests
+namespace PortFolioPolLESSIRE0Blazor.Pages.Interests;
+
+public partial class Interest
 {
-    public partial class Interest
-    {
-    #nullable disable
-        [Inject]
-        public HttpClient Client { get; set; }  
-        [Inject] public InterestService InterestService { get; set; }
-        [Inject] public NavigationManager Navigation { get; set; } 
-
-        public List<InterestModel> Interests { get; set; } = new();
-        public int SelectedId { get; set; }
-        public HubConnection hubConnection { get; set; }
-
-        protected override async Task OnInitializedAsync()
-        {
-            Interests = await InterestService.GetInterestsAsync();
-
-            hubConnection = new HubConnectionBuilder()
-                .WithUrl(new Uri("https://localhost:7109/hubs/interestHub")) 
-                .Build();
-
-            hubConnection.On("notifynewinterest", async () =>
-            {
-                Interests = await InterestService.GetInterestsAsync();
-                StateHasChanged();
-            });
-
-            await hubConnection.StartAsync();
-        }
-
-        private void ClickInfo(int id) => SelectedId = id;
-        
-    }
+    [Inject] private InterestService Service { get; set; } = default!;
 }
 
 
@@ -71,4 +38,87 @@ namespace PortFolioPolLESSIRE0Blazor.Pages.Interests
 
 
 
-//Copyrite https://github.com/POLLESSI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Copyright https://github.com/POLLESSI

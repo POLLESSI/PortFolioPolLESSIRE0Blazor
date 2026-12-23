@@ -1,93 +1,25 @@
-﻿@page "/certification"
-@using PortFolioPolLESSIRE0Blazor.Models;
-@inject IJSRuntime js
+@page "/certification"
+@using PortFolioPolLESSIRE0Blazor.Models
 
-<span class="fas fa-certificate me-2"></span> Certifications
+<PageTitle>Certifications</PageTitle>
 
-<h3>Certifications List</h3>
+<PortfolioTable TItem="CertificationModel" Title="Certifications" Column="Nom" LoadRows="@Service.GetCertificationsAsync" Label="@(row => row.Name)">
+    <Detail Context="item">
+        <CertificationDetail CurrentCertification="@item" />
+    </Detail>
+</PortfolioTable>
 
-<div class="table-wrapper draggable-container" @ref="ScrollContainerRef" @onscroll="HandleScroll" style="height: 300px; overflow-y: auto; border: 1px solid #444;">
-    <table class="table table-striped table-dark styled-table">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (CertificationModel ce in Certifications)
-            {
-                <tr>
-                    <td>•</td>
-                    <td>@ce.Name</td>
-                    <td>
-                        <button class="btn btn-sm btn-outline-info" @onclick="() => ClickInfo(ce.Id)">Info</button>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
 
 
-<hr />
 
-@if(SelectedId > 0)
-{
-    <div class="draggable-container detail-wrapper">
-        <CertificationDetail id="SelectedId"></CertificationDetail>
-    </div>
-}
 
-<hr />
 
-<script src="https://cdn.jsdelivr.net/npm/tsparticles"></script>
 
-@code {
-    #nullable disable
-    private List<CertificationModel> allCertifications = new(); // All elements
-    private List<CertificationModel> visibleCertifications = new(); // Those to display
-    private int batchSize = 5;
-    private int currentIndex = 0;
-    private ElementReference ScrollContainerRef;
 
-    protected override void OnInitialized()
-    {
-        // Simulates a data source
-        for (int i = 1; i <= 50; i++)
-        {
-            allCertifications.Add(new CertificationModel { Id = i, Name = $"Certification {i}" });
-        }
 
-        LoadMoreItems();
-    }
-    
-    private void LoadMoreItems()
-    {
-        var nextItems = allCertifications.Skip(currentIndex).Take(batchSize);
-        visibleCertifications.AddRange(nextItems);
-        currentIndex += batchSize;
-    }
 
-    private async Task HandleScroll()
-    {
-        var scrollTop = await JS.InvokeAsync<int>("getScrollTop", ScrollContainerRef);
-        var scrollHeight = await JS.InvokeAsync<int>("getScrollHeight", ScrollContainerRef);
-        var clientHeight = await JS.InvokeAsync<int>("getClientHeight", ScrollContainerRef);
 
-        if (scrollTop + clientHeight >= scrollHeight - 5)
-        {
-            if (currentIndex < allCertifications.Count)
-            {
-                LoadMoreItems();
-                StateHasChanged();
-            }
-        }
-    }
 
-    [Inject]
-    private IJSRuntime JS { get; set; }
-}
 
 
 
@@ -123,19 +55,4 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        @* //Copyrite https://github.com/POLLESSI *@
+@* Copyright https://github.com/POLLESSI *@

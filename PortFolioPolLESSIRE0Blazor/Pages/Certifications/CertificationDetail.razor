@@ -1,58 +1,19 @@
-﻿<h3>Certification Detail</h3>
-
-@if (CurrentCertification is not null)
+@if (CurrentCertification is { } item)
 {
-    <div class="detail-container bordeaux-background">
-        <p>Name : @CurrentCertification.Name</p>
-        <p>Authority : @CurrentCertification.Authority</p>
-        <p>License Number : @CurrentCertification.LicenceNumber</p>
-        <p>URL : @CurrentCertification.Url</p>
-        <p>Date : @CurrentCertification.LicenceDate</p>
-    </div>
+    @if (!string.IsNullOrWhiteSpace(item.Authority))
+    {
+        <p><strong>Organisme</strong> @item.Authority</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(item.LicenceNumber))
+    {
+        <p><strong>Référence</strong> @item.LicenceNumber</p>
+    }
+    @if (Uri.TryCreate(item.Url, UriKind.Absolute, out var url) && url.Scheme == "https")
+    {
+        <a href="@url.AbsoluteUri">Consulter le certificat →</a>
+    }
+    @if (item.LicenceDate != default)
+    {
+        <p><strong>Délivrée le</strong> @item.LicenceDate.ToString("dd/MM/yyyy")</p>
+    }
 }
-else
-{
-    <p>Loading Certification details...</p>
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* //Copyrite https://github.com/POLLESSI *@

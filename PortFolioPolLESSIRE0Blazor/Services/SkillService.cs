@@ -1,75 +1,14 @@
-﻿using PortFolioPolLESSIRE0Blazor.Models;
-using System.Net.Http.Json;
+using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Services
+namespace PortFolioPolLESSIRE0Blazor.Services;
+
+public class SkillService(PortfolioSource source)
 {
-    public class SkillService
-    {
-    #nullable disable
-        private readonly HttpClient _httpClient;
+    public Task<List<SkillModel>> GetSkillsAsync() =>
+        source.ReadAsync<SkillModel>("skills", item => item.Id);
 
-        public SkillService(HttpClient httpClient)
-        {
-            _httpClient = httpClient;
-        }
-
-        public async Task<List<SkillModel>> GetSkillsAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<SkillModel>>("api/skills");
-        }
-        public async Task<SkillModel> GetSkillByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<SkillModel>($"api/skills/{id}");
-        }
-    }
-
+    public async Task<SkillModel?> GetSkillByIdAsync(int id) =>
+        (await GetSkillsAsync()).FirstOrDefault(item => item.Id == id);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
-
+// Copyright https://github.com/POLLESSI

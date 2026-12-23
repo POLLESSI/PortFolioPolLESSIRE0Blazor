@@ -1,88 +1,13 @@
-﻿@page "/experience"
-@using PortFolioPolLESSIRE0Blazor.Models;
+@page "/experience"
+@using PortFolioPolLESSIRE0Blazor.Models
 
-<span class="fas fa-certificate me-2"></span> Experiences
+<PageTitle>Expériences</PageTitle>
 
-<h3>Experiences List</h3>
-<div @ref="ScrollContainerRef" @onscroll="HandleScroll" style="height: 300px; overflow-y: auto; border: 1px solid #444;">
-    <table class="table table-striped table-dark">
-        <thead>
-            <tr>
-                <th>Company</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (ExperienceModel exp in Experiences)
-            {
-                <tr>
-                    <td>•</td>
-                    <td>@exp.Company</td>
-                    <td><button class="btn btn-sm btm-outline-info" @onclick="() => ClickInfo(exp.Id)">Info</button></td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
-
-<hr />
-
-@if(SelectedId > 0)
-{
-    <div>
-        <ExperienceDetail id="SelectedId"></ExperienceDetail>
-    </div>
-}
-
-<hr />
-
-<script src="https://cdn.jsdelivr.net/npm/tsparticles"></script>
-
-@code {
-#nullable disable
-    private List<ExperienceModel> allExperiences = new(); 
-    private List<ExperienceModel> visibleExperiences = new(); 
-    private int batchSize = 5;
-    private int currentIndex = 0;
-    private ElementReference ScrollContainerRef;
-
-    protected override void OnInitialized()
-    {
-        for (int i = 1; i <= 50; i++)
-        {
-            allExperiences.Add(new ExperienceModel { Id = i, Company = $"Experience {i}" });
-        }
-
-        LoadMoreItems();
-    }
-
-    private void LoadMoreItems()
-    {
-        var nextItems = allExperiences.Skip(currentIndex).Take(batchSize);
-        visibleExperiences.AddRange(nextItems);
-        currentIndex += batchSize;
-    }
-
-    private async Task HandleScroll()
-    {
-        var scrollTop = await JS.InvokeAsync<int>("getScrollTop", ScrollContainerRef);
-        var scrollHeight = await JS.InvokeAsync<int>("getScrollHeight", ScrollContainerRef);
-        var clientHeight = await JS.InvokeAsync<int>("getClientHeight", ScrollContainerRef);
-
-        if (scrollTop + clientHeight >= scrollHeight - 5)
-        {
-            if (currentIndex < allExperiences.Count)
-            {
-                LoadMoreItems();
-                StateHasChanged();
-            }
-        }
-    }
-
-    [Inject]
-    private IJSRuntime JS { get; set; }
-}
+<PortfolioTable TItem="ExperienceModel" Title="Expériences" Column="Entreprise" LoadRows="@Service.GetExperiencesAsync" Label="@(row => row.Company)">
+    <Detail Context="item">
+        <ExperienceDetail CurrentExperience="@item" />
+    </Detail>
+</PortfolioTable>
 
 
 
@@ -120,5 +45,59 @@
 
 
 
-@* Copyrite https://github.com/POLLESSI *@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* Copyright https://github.com/POLLESSI *@

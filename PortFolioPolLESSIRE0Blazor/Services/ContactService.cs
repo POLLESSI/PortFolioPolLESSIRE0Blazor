@@ -1,64 +1,17 @@
-﻿using System.Net.Http.Json;
 using PortFolioPolLESSIRE0Blazor.Models;
 
-namespace PortFolioPolLESSIRE0Blazor.Services 
+namespace PortFolioPolLESSIRE0Blazor.Services;
+
+public class ContactService(PortfolioSource source)
 {
-    #nullable disable
-    public class ContactService
-    {
-        private readonly HttpClient _httpClient;
+    public Task<List<ContactModel>> GetContactsAsync() =>
+        source.ReadAsync<ContactModel>("contacts", item => item.Id);
 
-        public ContactService(HttpClient httpClient)
-        {
-            _httpClient = httpClient;
-        }
+    public async Task<List<ContactModel>> GetPublicContactsAsync() =>
+        PublicContacts.SelectPublic(await GetContactsAsync());
 
-        public async Task<List<ContactModel>> GetContactsAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ContactModel>>("api/contacts");
-        }
-        public async Task<ContactModel> GetContactByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<ContactModel>($"api/contacts/{id}");
-        }
-    }
+    public async Task<ContactModel?> GetContactByIdAsync(int id) =>
+        (await GetContactsAsync()).FirstOrDefault(item => item.Id == id);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Copyrite https://github.com/POLLESSI
-
-
+// Copyright https://github.com/POLLESSI
