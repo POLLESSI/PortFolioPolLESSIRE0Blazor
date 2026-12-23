@@ -55,6 +55,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
   PROJECT_PATH: PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.csproj
   DOTNET_VERSION: '10.0.x'
 
