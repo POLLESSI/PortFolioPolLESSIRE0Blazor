@@ -55,14 +55,16 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
-  
-jobs:
+  PROJECT_PATH: PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.csproj
+  DOTNET_VERSION: '10.0.x'
 
+jobs:
   build:
     name: Build and verify
     runs-on: ubuntu-latest
 
+    env:
+      PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
     steps:
 
       - name: Checkout repository
