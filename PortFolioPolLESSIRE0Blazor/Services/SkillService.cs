@@ -2,10 +2,10 @@ using PortFolioPolLESSIRE0Blazor.Models;
 
 namespace PortFolioPolLESSIRE0Blazor.Services;
 
-public class SkillService(HttpClient client)
+public class SkillService(PortfolioSource source)
 {
     public Task<List<SkillModel>> GetSkillsAsync() =>
-        PortfolioJson.ReadAsync<SkillModel>(client, "data/skills.json", item => item.Id);
+        source.ReadAsync<SkillModel>("skills", item => item.Id);
 
     public async Task<SkillModel?> GetSkillByIdAsync(int id) =>
         (await GetSkillsAsync()).FirstOrDefault(item => item.Id == id);

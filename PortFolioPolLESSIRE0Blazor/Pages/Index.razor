@@ -1,30 +1,32 @@
-﻿@page "/"
-@using PortFolioPolLESSIRE0Blazor
+@page "/"
 
-<PageTitle>Index</PageTitle>
-
-<h6>WELCOME IN MY PORTFOLIO</h6>
-
-<h2>Welcome to the</h2>
-<h1><strong><strong>Pol LESSIRE</strong>'s Portfolio</strong></h1>
-
-
-<div class="svg-background">
-    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <defs>
-            <linearGradient id="home-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00fff7" />
-                <stop offset="100%" stop-color="#ff00ff" />
-            </linearGradient>
-        </defs>
-        <rect width="800" height="600" fill="url(#home-gradient)">
-            <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="60s" repeatCount="indefinite" />
-        </rect>
-    </svg>
-</div>
-
-<div class="orbit">
-    <div class="figurine"></div>
-</div>
-
-@* Copyright https://github.com/POLLESSI *@
+<PageTitle>Pol Lessire · Développeur .NET</PageTitle>
+<section class="hero">
+    <div class="intro">
+        <p class="eyebrow"><span class="dot"></span> Région de Namur, Belgique</p>
+        <h1>Pol Lessire<br /><span>Développeur .NET</span></h1>
+        <p class="lede">Je conçois des API en C# et des applications Blazor, avec une attention particulière à l’architecture logicielle et à la cybersécurité.</p>
+        <div class="actions">
+            <a class="primary" href="project">Voir mes projets <span aria-hidden="true">→</span></a>
+            <a class="outline" href="https://github.com/POLLESSI"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.97 0-1.32.47-2.4 1.24-3.24-.13-.3-.54-1.53.11-3.2 0 0 1.01-.32 3.3 1.24a11.5 11.5 0 0 1 6 0C17.3 4.88 18.3 5.2 18.3 5.2c.66 1.67.25 2.9.12 3.2a4.67 4.67 0 0 1 1.24 3.24c0 4.64-2.82 5.66-5.5 5.96.44.38.82 1.11.82 2.24v3.48c0 .32.22.69.83.57A12 12 0 0 0 12 .5"/></svg>GitHub</a>
+        </div>
+    </div>
+    <portfolio-earth>
+        <canvas width="600" height="600" role="img" aria-label="Globe terrestre d’OutZen"></canvas>
+        <div class="earth-tools">
+            <span class="clock">Bruxelles</span>
+            <select aria-label="Éclairage du globe"><option value="auto">Auto</option><option value="day">Jour</option><option value="night">Nuit</option></select>
+            <button type="button" class="pause" aria-label="Mettre en pause"></button>
+        </div>
+    </portfolio-earth>
+</section>
+<section class="awards" aria-label="Distinctions">
+    <svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h16v6q0 11-8 11T8 10ZM8 7H3q0 9 6 9M24 7h5q0 9-6 9M16 21v5m-6 2h12"/><path d="m16 8 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4Z" fill="currentColor" stroke="none"/></svg>
+    <div><p class="eyebrow">Citizen Hackathon · Charleroi</p>
+        <strong>Prix Datas <span>&amp;</span> Prix WallonieEnPoche</strong></div>
+    <p>Deux prix remportés en équipe <br />avec notre application OutZen.</p>
+</section>
+<div class="section-title"><h2>Projets sélectionnés</h2><a href="project">Tous les projets →</a></div>
+<ProjectGallery Featured="true" />
+<div class="section-title"><h2>Compétences</h2><a href="skill">Voir le détail →</a></div>
+<SkillList Compact="true" />

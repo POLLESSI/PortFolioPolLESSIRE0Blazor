@@ -1,72 +1,13 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
 
-<div class="layout-background"></div>
-
-@* <div class="@($"main-layout {(IsDarkMode ? "dark-mode" : "")}")">
-    ...
-</div> *@
-
-<div class="background-svg">
-    <img src="svg/animated-bg.svg" alt="Animated Background" />
-</div>
-
-<div class="dynamic-bg" style="background-image: url('@GetBackgroundImage()');"></div>
-
-<div class="layout-container">
-    <aside class="sidebar">
-        <NavMenu />
-    </aside>
-    <main class="main-content">
-        <header class="top-row">
-            @* <a href="https://docs.microsoft.com/aspnet/" target="_blank">About</a> *@
-            @* <h4 class="app-title">Pol LESSIRE</h4> *@
-        </header>
-        <article class="content">
-            @Body
-        </article>
-        
-    </main>
-</div>
-<div class="svg-background">
-    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <defs>
-            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop id="stop1" offset="0%" stop-color="#00fff7" />
-                <stop id="stop2" offset="100%" stop-color="#ff00ff" />
-            </linearGradient>
-            <svg id="animated-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                    <pattern id="image-pattern" patternUnits="userSpaceOnUse" width="800" height="600">
-                        <image href="images/background.jpg" />
-                    </pattern>
-                </defs>
-                <rect id="svg-rect" width="800" height="600" fill="url(#image-pattern)">
-                    <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="60s" repeatCount="indefinite" />
-                </rect>
-            </svg>
-        </defs>
-        <rect width="800" height="600" fill="url(#gradient)">
-            <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="60s" repeatCount="indefinite" />
-        </rect>
-    </svg>
-</div>
-<div class="orbit">
-    <div class="parallax-bg">Dynamic Background</div>
-    <div class="figurine"></div>
-</div>
-<div class="svg-dynamic-bg">
-    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <defs>
-            <radialGradient id="grad1" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="hsl(340, 100%, 60%)" />
-                <stop offset="100%" stop-color="hsl(200, 100%, 10%)" />
-            </radialGradient>
-        </defs>
-        <circle cx="400" cy="300" r="400" fill="url(#grad1)" />
-    </svg>
-</div>
-<div class="scroll-reveal">Content to display</div>
-
-<canvas id="geometryCanvas" width="600" height="400" style="border:1px solid #444;"></canvas>
-
-@* Copyright https://github.com/POLLESSI *@
+<a class="skip" href="@($"{new Uri(Nav.Uri).GetLeftPart(UriPartial.Query)}#contenu")">Aller au contenu</a>
+<NavMenu />
+<main id="contenu" class="wrap" tabindex="-1">
+    @Body
+</main>
+<footer class="wrap">
+    <span>© @DateTime.Today.Year Pol Lessire</span>
+    <a href="privacy">Mentions légales</a>
+    <a href="https://github.com/POLLESSI">GitHub →</a>
+</footer>

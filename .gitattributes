@@ -61,3 +61,6 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# The JSON proof is generated as bytes. Preserve it across platforms.
+security/portfolio.mldsa.json -text

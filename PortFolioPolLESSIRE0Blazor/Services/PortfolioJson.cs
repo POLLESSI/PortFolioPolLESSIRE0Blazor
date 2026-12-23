@@ -12,14 +12,14 @@ internal static class PortfolioJson
     {
         using var response = await client.GetAsync(path);
         if (response.StatusCode == HttpStatusCode.NotFound)
-            throw new InvalidDataException($"Fichier introuvable (404) : {path}.");
+            throw new InvalidDataException($"Ressource introuvable (404) : {path}.");
         if (!response.IsSuccessStatusCode)
             throw new InvalidDataException($"Erreur HTTP {(int)response.StatusCode} pour {path}.");
 
         var mime = response.Content.Headers.ContentType?.MediaType;
         if (string.Equals(mime, "text/html", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException(
-                $"Le serveur a renvoyé du HTML pour {path}. Vérifie sa présence sous wwwroot.");
+                $"Le serveur a renvoyé du HTML pour {path}. Vérifie la source configurée.");
 
         try
         {

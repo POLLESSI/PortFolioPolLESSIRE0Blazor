@@ -1,0 +1,38 @@
+@using PortFolioPolLESSIRE0Blazor.Models
+@inject PortFolioPolLESSIRE0Blazor.Services.ProjectService Projects
+<DataSection T="ProjectModel" Load="Projects.GetProjectsAsync" Context="rows">
+    <div class="cards">
+        @foreach (var p in rows.Take(Featured ? 2 : rows.Count))
+        {
+            <article class="card" @key="p.Id">
+                @if (p.Name == "OutZen")
+                {
+                    <div class="art trips"><span>Tourisme &amp; mobilité</span></div>
+                }
+                else if (p.Name == "EconomicTrendsPolLESSIRE")
+                {
+                    <div class="art markets"><span>Analyse financière</span></div>
+                }
+                <div class="copy">
+                    <h3>@p.Name</h3>
+                    <p>@p.Description</p>
+                    @if (p.Name == "OutZen")
+                    {
+                        <p class="prize">Prix Datas et Prix WallonieEnPoche · En équipe</p>
+                    }
+                    @if (p.StartDate is DateTime start && start != default)
+                    {
+                        <p>@start.ToString("dd/MM/yyyy") @if (p.EndDate is DateTime end && end != default) { <span>– @end.ToString("dd/MM/yyyy")</span> }</p>
+                    }
+                    @if (Uri.TryCreate(p.URL, UriKind.Absolute, out var link) && link.Scheme == "https")
+                    {
+                        <a href="@link.AbsoluteUri">@(link.Host == "github.com" ? "Code sur GitHub" : "Voir le projet") →</a>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</DataSection>
+@code {
+    [Parameter] public bool Featured { get; set; }
+}

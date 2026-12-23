@@ -1,56 +1,19 @@
-﻿<h3>Experience Detail</h3>
-
-@if (CurrentExperience is not null)
+@if (CurrentExperience is { } item)
 {
-    <div class="detail-container">
-        <p>Company : @CurrentExperience.Company</p>
-        <p>Position : @CurrentExperience.Position</p>
-        <p>Description : @CurrentExperience.Description</p>
-        <p>StartDate : @CurrentExperience.StartDate</p>
-        <p>EndDate : @CurrentExperience.EndDate</p>
-    </div>
+    @if (!string.IsNullOrWhiteSpace(item.Position))
+    {
+        <p><strong>Fonction</strong> @item.Position</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(item.Description))
+    {
+        <p><strong>Description</strong> @item.Description</p>
+    }
+    @if (item.StartDate != default)
+    {
+        <p><strong>Début</strong> @item.StartDate.ToString("dd/MM/yyyy")</p>
+    }
+    @if (item.EndDate != default)
+    {
+        <p><strong>Fin</strong> @item.EndDate.ToString("dd/MM/yyyy")</p>
+    }
 }
-else
-{
-    <p>Loading Experience details...</p>
-}
-
-@code {
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* Copyrite https://github.com/POLLESSI *@

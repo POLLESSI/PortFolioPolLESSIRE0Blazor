@@ -1,51 +1,42 @@
-﻿@inject NavigationManager NavManager
-
+@inject NavigationManager Navigation
 @implements IDisposable
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <h1><a class="navbar-brand" href="">POL LESSIRE</a></h1>
-        <button type="button" aria-controls="portfolio-nav" aria-expanded="@(expanded ? "true" : "false")"
-                @onclick="ToggleNavMenu">@(expanded ? "Masquer le menu" : "Afficher le menu")</button>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href=""><img width="37" height="32" src="svg/mark.svg" alt="" />Pol Lessire</a>
+        <button class="toggle" type="button" aria-controls="links" aria-expanded="@(open ? "true" : "false")"
+                @onclick="() => open = !open">@(open ? "Fermer" : "Menu")</button>
+        <nav id="links" class="@(open ? "shown" : null)" aria-label="Navigation principale" @onkeydown="OnKey">
+            <NavLink href="" Match="NavLinkMatch.All">Accueil</NavLink>
+            <NavLink href="project">Projets</NavLink>
+            <NavLink href="skill">Compétences</NavLink>
+            <NavLink href="certification">Certifications</NavLink>
+            <div class="more">
+                <button type="button" @onclick="() => more = !more" aria-expanded="@(more ? "true" : "false")"
+                        aria-controls="more">Parcours <span aria-hidden="true">⌄</span></button>
+                <div id="more" hidden="@(!more)">
+                    <NavLink href="education">Formations</NavLink>
+                    <NavLink href="experience">Expériences</NavLink>
+                    <NavLink href="references">Références</NavLink>
+                    <NavLink href="language">Langues</NavLink>
+                    <NavLink href="interest">Centres d’intérêt</NavLink>
+                </div>
+            </div>
+            <NavLink href="contact" class="outline">Me contacter <span aria-hidden="true">→</span></NavLink>
+        </nav>
     </div>
-</div>
-<nav id="portfolio-nav" class="sidebar" hidden="@(!expanded)" aria-label="Portfolio">
-    <ul>
-        @if (IsHomePage)
-        {
-            <li><NavLink href="" class="nav-link">🏠 Accueil</NavLink></li>
-
-            <li><NavLink href="project" class="nav-link">🧩 Projets</NavLink></li>
-            <li><NavLink href="skill">🛠 Skills</NavLink></li>
-            <li><NavLink href="experience">💼 Experiences</NavLink></li>
-            <li><NavLink href="language">🌍 Languages</NavLink></li>
-            <li><NavLink href="education">🎓 Educations</NavLink></li>
-            <li><NavLink href="certification" class="nav-link">🎓 Certifications</NavLink></li>
-            <li><NavLink href="contact" class="nav-link">📨 Contacts</NavLink></li>
-            <li><NavLink href="interest">✨ Interests</NavLink></li>
-            <li><NavLink href="privacy">🛡 Privacy</NavLink></li>
-        }
-        else
-        {
-            <li><NavLink href="" class="nav-link">⬅️ Retour Accueil</NavLink></li>
-
-        }
-    </ul>
-</nav>
-
+</header>
 @code {
-    private bool expanded = true;
-    private void ToggleNavMenu() => expanded = !expanded;
-    private bool IsHomePage => NavManager.ToBaseRelativePath(NavManager.Uri)
-        .Split('?', '#')[0].Length == 0;
-    protected override void OnInitialized() => NavManager.LocationChanged += OnLocationChanged;
-
-    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    private bool open, more;
+    protected override void OnInitialized() => Navigation.LocationChanged += Close;
+    private void Close(object? sender, LocationChangedEventArgs args)
     {
-        expanded = true;
+        open = more = false;
         _ = InvokeAsync(StateHasChanged);
     }
-    public void Dispose() => NavManager.LocationChanged -= OnLocationChanged;
+    private void OnKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape") open = more = false;
+    }
+    public void Dispose() => Navigation.LocationChanged -= Close;
 }
-
-@* Copyright https://github.com/POLLESSI *@
