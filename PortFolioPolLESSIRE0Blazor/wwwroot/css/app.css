@@ -123,3 +123,10 @@ footer span{margin-right:auto}
 #mentions p{margin-block:1em}
 #mentions details{padding:10px 24px}
 #mentions details summary{padding-inline:0;color:var(--aqua)}
+
+.ref-group,.ref-link{margin-top:2rem}
+.ref-list{list-style:none;padding:0;margin:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.ref-list li{padding:1.3rem;background:#111b31;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;min-width:0}
+.ref-list h3{font-size:1.15rem;line-height:1.4;margin-bottom:.3rem}
+.ref-list a{max-width:100%;font-size:.96rem}
+.ref-closed{color:var(--gold);font-weight:700}

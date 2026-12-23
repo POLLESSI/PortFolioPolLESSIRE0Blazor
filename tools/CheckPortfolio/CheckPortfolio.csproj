@@ -10,6 +10,8 @@
   <ItemGroup>
     <Compile Include="../../PortFolioPolLESSIRE0Blazor/Models/*Model.cs" Link="Models/%(Filename)%(Extension)" />
     <Compile Include="../../PortFolioPolLESSIRE0Blazor/Enums/*.cs" Link="Enums/%(Filename)%(Extension)" />
+    <Compile Include="../PortfolioSignature/ContactExport.cs" Link="Shared/ContactExport.cs" />
+    <Compile Include="../../PortFolioPolLESSIRE0Blazor/Services/PublicContacts.cs" Link="Shared/PublicContacts.cs" />
   </ItemGroup>
 
 </Project>

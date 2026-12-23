@@ -9,5 +9,9 @@
   <ItemGroup>
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
+    <Compile Include="../../PortFolioPolLESSIRE0Blazor/Models/ContactModel.cs" Link="Shared/ContactModel.cs" />
+    <Compile Include="../../PortFolioPolLESSIRE0Blazor/Enums/ContactType.cs" Link="Shared/ContactType.cs" />
+    <Compile Include="../../PortFolioPolLESSIRE0Blazor/Enums/OrganizationStatus.cs" Link="Shared/OrganizationStatus.cs" />
+    <Compile Include="../../PortFolioPolLESSIRE0Blazor/Services/PublicContacts.cs" Link="Shared/PublicContacts.cs" />
   </ItemGroup>
 </Project>

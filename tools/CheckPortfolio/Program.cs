@@ -44,7 +44,15 @@ Check<ExperienceModel>("experiences", x => x.Id, x => x.Company, x => x.StartDat
 Check<LanguageModel>("languages", x => x.Id, x => x.Name);
 Check<EducationModel>("educations", x => x.Id, x => x.School, x => x.StartDate != default && x.EndDate >= x.StartDate);
 Check<CertificationModel>("certifications", x => x.Id, x => x.Name, x => x.LicenceDate != default);
-Check<ContactModel>("contacts", x => x.Id, x => x.Name);
+try
+{
+    total += ContactChecks.Run(Path.Combine(args[0], "contacts.json"));
+}
+catch (Exception e) when (e is IOException or JsonException or InvalidDataException)
+{
+    errors++;
+    Console.Error.WriteLine($"contacts.json — {e.Message}");
+}
 Check<InterestModel>("interests", x => x.Id, x => x.Name);
 if (total == 0) Console.Error.WriteLine("Attention, le portfolio ne contient aucune fiche.");
 return errors == 0 ? 0 : 1;

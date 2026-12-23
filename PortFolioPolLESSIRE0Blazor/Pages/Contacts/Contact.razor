@@ -5,8 +5,8 @@
 
 <h1>Me contacter</h1>
 <p class="lede">Pour discuter d’une mission ou d’un projet, retrouve-moi sur <a href="https://github.com/POLLESSI">GitHub →</a>.</p>
-<DataSection T="ContactModel" Load="Service.GetContactsAsync" Context="rows">
-    @foreach (var me in rows.Where(row => string.Equals(row.Name?.Trim(), "Pol Lessire", StringComparison.OrdinalIgnoreCase)).Take(1))
+<DataSection T="ContactModel" Load="Service.GetPublicContactsAsync" Context="rows">
+    @foreach (var me in rows.Where(row => row.Id == 1))
     {
         @if (System.Net.Mail.MailAddress.TryCreate(me.Email, out var address) && address.Address == me.Email)
         {
@@ -14,3 +14,4 @@
         }
     }
 </DataSection>
+<p class="ref-link"><a href="references">Consulter les établissements de mon parcours →</a></p>

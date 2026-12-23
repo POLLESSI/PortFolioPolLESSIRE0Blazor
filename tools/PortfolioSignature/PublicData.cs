@@ -10,18 +10,6 @@ internal static class PublicData
         "interests.json", "languages.json", "projects.json", "skills.json"
     ];
 
-    private static byte[] PublicContact(byte[] input)
-    {
-        using var doc = JsonDocument.Parse(input);
-        var rows = doc.RootElement.EnumerateArray()
-            .Where(x => x.GetProperty("Id").GetInt32() == 1 &&
-                string.Equals(x.GetProperty("Name").GetString(), "Pol Lessire", StringComparison.OrdinalIgnoreCase))
-            .Select(x => new { Id = 1, Name = x.GetProperty("Name").GetString(),
-                Email = x.GetProperty("Email").GetString() ?? "", Phone = "" }).ToArray();
-        if (rows.Length > 1) throw new InvalidDataException("Contact dupliqué.");
-        return JsonSerializer.SerializeToUtf8Bytes(rows);
-    }
-
     // Same public bytes on Windows (CRLF) and on the Linux runner.
     internal static Dictionary<string,byte[]> Project(string directory)
     {
@@ -35,7 +23,7 @@ internal static class PublicData
             using var json = JsonDocument.Parse(bytes);
             if (json.RootElement.ValueKind != JsonValueKind.Array)
                 throw new InvalidDataException($"Tableau attendu dans {name}.");
-            result[name] = name == "contacts.json" ? PublicContact(bytes) : bytes;
+            result[name] = name == "contacts.json" ? ContactExport.Project(bytes) : bytes;
         }
         return result;
     }
