@@ -40,10 +40,10 @@ name: Portfolio - Build and Deploy
 
 on:
   push:
-    branches: [master]
+    branches: [master, dev]
 
   pull_request:
-    branches: [master]
+    branches: [master, dev]
 
   workflow_dispatch:
 
@@ -55,9 +55,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PROJECT_PATH: PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.csproj
-  DOTNET_VERSION: '10.0.x'
-
+  PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
+  
 jobs:
 
   build:
