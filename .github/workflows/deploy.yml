@@ -6,7 +6,7 @@ on:
     branches: [master, dev]
 
   pull_request:
-    branches: [master]
+    branches: [master, dev]
 
   workflow_dispatch:
 
@@ -25,6 +25,8 @@ jobs:
   build:
     name: Build and verify
     runs-on: ubuntu-latest
+    env:
+      PORTFOLIO_MLDSA_SHA384: ${{ vars.PORTFOLIO_MLDSA_SHA384 }}
 
     steps:
       - name: Checkout repository
@@ -51,11 +53,15 @@ jobs:
       - name: Validate data against Blazor models
         run: dotnet run --project tools/CheckPortfolio -c Release -- PortFolioPolLESSIRE0Blazor/wwwroot/data
 
-      - name: Limit contacts in the Pages build
+      - name: Verify ML-DSA-87 and prepare public data
         run: |
-          file=PortFolioPolLESSIRE0Blazor/wwwroot/data/contacts.json
-          jq '[.[] | select(.Id == 1 and (.Name | ascii_downcase) == "pol lessire") | {Id, Name, Email, Phone: ""}]' "$file" > "$RUNNER_TEMP/public-contact.json"
-          cp "$RUNNER_TEMP/public-contact.json" "$file"
+          dotnet restore tools/PortfolioSignature --locked-mode
+          dotnet build tools/PortfolioSignature -c Release --no-restore
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- test
+          data=PortFolioPolLESSIRE0Blazor/wwwroot/data
+          temp="$RUNNER_TEMP/portfolio-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- prepare "$data" security/portfolio.mldsa.json "$temp"
+          cp "$temp"/*.json "$data/"
 
       - name: Build application
         run: dotnet build "$PROJECT_PATH" --configuration Release --no-restore
@@ -81,6 +87,11 @@ jobs:
 
           cp publish/wwwroot/index.html publish/wwwroot/404.html
           touch publish/wwwroot/.nojekyll
+
+      - name: Verify signed data in the Pages output
+        run: |
+          dotnet run --project tools/PortfolioSignature -c Release --no-build -- published publish/wwwroot/data security/portfolio.mldsa.json
+          cp security/portfolio.mldsa.json publish/wwwroot/portfolio.mldsa.json
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
