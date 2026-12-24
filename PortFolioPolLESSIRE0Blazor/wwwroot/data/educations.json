@@ -16,5 +16,77 @@
     "Description": "",
     "StartDate": "1976-09-01",
     "EndDate": "1983-06-30"
+  },
+  {
+    "Id": 3,
+    "School": "ITHE Grand Manil - Gembloux",
+    "Degree": "CESI d'étude Professionnel et Technique",
+    "FieldOfStudy": "Science Expérimentales et Techniques",
+    "Description": "",
+    "StartDate": "1983-09-01",
+    "EndDate": "1988-06-30"
+  },
+  {
+    "Id": 4,
+    "School": "ITCAa Namur",
+    "Degree": "CESI Professionnel et Technique",
+    "FieldOfStudy": "Boucherie Charcuterie",
+    "Description": "",
+    "StartDate": "1988-09-01",
+    "EndDate": "1989-06-30"
+  },
+  {
+    "Id": 5,
+    "School": "ITCAa - CELOR Namur",
+    "Degree": "CESI Promotion Sociale",
+    "FieldOfStudy": "Traiteur Organisateur de Banquet",
+    "Description": "Réalisation de plats raffinés, Connaissances en vin et en diététique.",
+    "StartDate": "1999-09-01",
+    "EndDate": "2024-06-30"
+  },
+  {
+    "Id": 6,
+    "School": "Centre d'instruction de Saive",
+    "Degree": "Instruction de base",
+    "FieldOfStudy": "Service Militaire",
+    "Description": "",
+    "StartDate": "1991-12-01",
+    "EndDate": "1992-01-31"
+  },
+  {
+    "Id": 7,
+    "School": "Centre d'Instruction de Peutie",
+    "Degree": "Instruction Boucherie - Cuisine",
+    "FieldOfStudy": "Service Militaire",
+    "Description": "",
+    "StartDate": "1992-02-01",
+    "EndDate": "1992-02-29"
+  },
+  {
+    "Id": 8,
+    "School": "1CHA EMS 7 ème Brigade Marche-En-Famenne",
+    "Degree": "Boucherie, Cuisine Collective et service en salle",
+    "FieldOfStudy": "Service Militaire",
+    "Description": "",
+    "StartDate": "1992-03-01",
+    "EndDate": "1992-12-31"
+  },
+  {
+    "Id": 9,
+    "School": "CEPSS Ecole du Feu Marchienne-Au-Pont",
+    "Degree": "Loi Tobback  Formation de base pour le gardiennage",
+    "FieldOfStudy": "Gardiennage",
+    "Description": "",
+    "StartDate": "1994-09-01",
+    "EndDate": "1994-10-15"
+  },
+  {
+    "Id": 10,
+    "School": "Centre PIVO Asse",
+    "Degree": "Recyclages Loi Tobback, Contrôle des Personnes, EPI Incendie, Premiers soins, Formations Garde Mobile et intervenant après alarmes et cour de conduites défensives",
+    "FieldOfStudy": "Gardiennage",
+    "Description": "",
+    "StartDate": "1998-03-03",
+    "EndDate": "2016-06-30"
   }
 ]
