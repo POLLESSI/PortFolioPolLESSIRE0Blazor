@@ -160,3 +160,21 @@ footer span{margin-right:auto}
 .ref-list h3{font-size:1.15rem;line-height:1.4;margin-bottom:.3rem}
 .ref-list a{max-width:100%;font-size:.96rem}
 .ref-closed{color:var(--gold);font-weight:700}
+
+/* Historique des réalisations : styles limités à la nouvelle rubrique et à ses liens. */
+.archive-link{margin-block:18px 26px}
+.archive-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.archive-heading h1{margin-bottom:0}
+.archive-language{display:flex;flex-wrap:wrap;gap:8px}
+.archive-language .outline{min-height:40px;padding:7px 14px;font-size:.85rem}
+.archive-language a[aria-current=page]{color:var(--aqua);border-color:var(--aqua);background:#14313a}
+.archive-intro{max-width:780px;color:var(--muted);line-height:1.75}
+.archive-group{margin-top:42px}
+.archive-group h2{margin-bottom:18px}
+.archive-group details{max-width:920px}
+.archive-group summary{padding-block:14px}
+.archive-title{font-weight:750}
+.archive-period{display:block;color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.5;margin:5px 0 0 18px}
+.archive-group .detail p{overflow-wrap:anywhere}
+@media(max-width:740px){.archive-group{margin-top:30px}.archive-group summary{padding-inline:16px}.archive-group .detail{padding-inline:16px}}
+

@@ -1,0 +1,57 @@
+@page "/achievements"
+@page "/realisations"
+@using PortFolioPolLESSIRE0Blazor.Models
+
+<PageTitle>@(English ? "Projects & Achievements · Pol Lessire" : "Historique des réalisations · Pol Lessire")</PageTitle>
+
+<div class="project-archive" lang="@(English ? "en" : "fr")">
+    <div class="archive-heading">
+        <h1>@(English ? "Projects & Achievements" : "Historique des réalisations")</h1>
+        <div class="archive-language" role="group" aria-label="@(English ? "Language" : "Langue")">
+            <a class="outline" href="achievements?lang=fr" lang="fr" aria-current="@(!English ? "page" : null)">Français</a>
+            <a class="outline" href="achievements?lang=en" lang="en" aria-current="@(English ? "page" : null)">English</a>
+        </div>
+    </div>
+    <p class="archive-intro">
+        @(English
+            ? "A chronological record of software projects, training exercises, hackathons and independent demonstrators, from programming foundations to software architecture, cybersecurity and AI integration."
+            : "Mes projets logiciels, exercices de formation, hackathons et démonstrateurs indépendants, des fondamentaux de la programmation à l’architecture logicielle, la cybersécurité et l’intégration de l’IA.")
+    </p>
+    <p class="archive-link"><a href="project">@(English ? "View the interactive project demonstrations" : "Voir les démonstrations interactives des projets") →</a></p>
+
+    @foreach (var section in ProjectArchive.Sections)
+    {
+        <section class="archive-group" @key="section.TitleEn">
+            <h2>@(English ? section.TitleEn : section.TitleFr)</h2>
+            <div class="entries">
+                @foreach (var entry in section.Entries)
+                {
+                    <details @key="entry.TitleEn">
+                        <summary>
+                            <span class="archive-title">@(English ? entry.TitleEn : entry.TitleFr)</span>
+                            <span class="archive-period">@(English ? entry.PeriodEn : entry.PeriodFr)</span>
+                        </summary>
+                        <div class="detail">
+                            @foreach (var paragraph in English ? entry.DescriptionEn : entry.DescriptionFr)
+                            {
+                                <p>@paragraph</p>
+                            }
+                            @if (entry.ProjectUrl is not null)
+                            {
+                                <p><a href="@entry.ProjectUrl">@(English ? "Source code on GitHub" : "Code source sur GitHub") →</a></p>
+                            }
+                        </div>
+                    </details>
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "lang")]
+    public string? Language { get; set; }
+
+    private bool English => string.Equals(Language, "en", StringComparison.OrdinalIgnoreCase);
+}
+
