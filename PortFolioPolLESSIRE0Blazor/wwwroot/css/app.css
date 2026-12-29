@@ -52,11 +52,44 @@ canvas[data-light=night]{box-shadow:0 0 2px 1px #bddfff,0 0 15px #749fff9e,0 0 8
 .earth-tools{margin-top:19px;gap:13px;font-size:.8rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .earth-tools select,.pause{font-size:.77rem;border-radius:7px;border:1px solid #334667;background:#101b32;padding:5px 7px;color:#ebf3ff;height:31px}
 .pause{width:32px;font-weight:800}
-.awards{padding:21px 30px;gap:21px;border:1px solid #514438;border-radius:16px;background:linear-gradient(110deg,#261f21,#151a29 72%);margin:26px 0 0}
-.awards svg,.awards .eyebrow,.prize{color:var(--gold)}
-.awards strong{display:block;font-size:clamp(1rem,1.65vw,1.32rem);margin-top:4px;letter-spacing:-.025em}
-.awards strong span{color:var(--gold)}
-.awards>p{margin-left:auto;border-left:1px solid #454047;padding:1px 14px 1px 32px;font-size:.93rem;color:#d1d6e2}
+/* Distinctions OutZen — palette cuivre limitée à la bannière */
+.awards {
+  --copper-light: #ffc79f;
+  --copper-dark: #512819;
+  --copper-edge: #d98b5b;
+  padding: 21px 30px;
+  gap: 21px;
+  margin-top: 26px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 280px 170px at 4% 0%, #ef955736, transparent) padding-box,
+    linear-gradient(110deg, var(--copper-dark), #341f1e 48%, #1c1922) padding-box,
+    linear-gradient(110deg, var(--copper-edge), #ffc59a 12%, #905139 48%, #734737) border-box;
+  color: #fff7f0;
+}
+.awards svg { flex: none; color: var(--copper-light) }
+.awards .eyebrow {
+  color: var(--copper-light);
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-wrap: balance;
+}
+.awards strong {
+  display: block;
+  font-size: clamp(1rem, 1.65vw, 1.32rem);
+  margin-top: 4px;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.awards strong span { color: var(--copper-light) }
+.awards > p {
+  margin-left: auto;
+  border-left: 1px solid #975e45;
+  padding: 1px 14px 1px 32px;
+  font-size: .93rem;
+  color: #f6dfd0;
+}
 .section-title{justify-content:space-between;margin:52px 0 22px;gap:14px}
 .section-title a,.copy a,footer{font-size:.9rem}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -65,7 +98,7 @@ canvas[data-light=night]{box-shadow:0 0 2px 1px #bddfff,0 0 15px #749fff9e,0 0 8
 .copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;flex:1}
 .copy p:not(.eyebrow,.prize),.detail,#mentions{color:var(--muted)}
 .copy a{margin-top:auto}
-.prize{font-size:.91rem;font-weight:bold}
+.prize{font-size:.91rem;font-weight:bold;color:var(--gold)}
 .art{height:170px;background:center/cover;display:flex;align-items:flex-end;padding:16px 24px}
 .art span,.tags a{font-size:.84rem;border:1px solid #3b5068;color:#e0eaff;padding:6px 12px;background:#0d172bea;border-radius:100px;font-weight:650}
 .trips{background-image:url(../svg/trips.svg)}
@@ -90,7 +123,7 @@ footer span{margin-right:auto}
  nav{display:none}
  nav.shown{width:100%;display:grid;gap:16px;padding:18px 0}
  #more{position:static;margin-top:8px}
- .awards>p{font-size:.82rem;padding-left:16px}
+ .awards>p{flex:none;font-size:.82rem;padding-inline:16px 0}
  .hero{min-height:395px}
  .hero h1{font-size:5.8vw}
  .earth-tools{gap:7px}
