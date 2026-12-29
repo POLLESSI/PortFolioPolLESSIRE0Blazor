@@ -1,0 +1,18 @@
+<div class="project-banner @(paused ? "is-paused" : null)">
+    @ChildContent
+    <span class="banner-category">@Category</span>
+    <button type="button" class="banner-toggle"
+            aria-label="@($"{(paused ? "Reprendre" : "Mettre en pause")} l’animation – {Name}")"
+            @onclick="() => paused = !paused">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="@(paused ? "M4 2L14 8 4 14Z" : "M3 2h3v12H3zm7 0h3v12h-3z")" />
+        </svg>
+    </button>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = default!;
+    [Parameter, EditorRequired] public string Category { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+    private bool paused;
+}

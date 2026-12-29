@@ -1,0 +1,61 @@
+<svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+        <linearGradient id="et-sky" x2="0" y2="1">
+            <stop stop-color="#292658"/><stop offset="1" stop-color="#101532"/>
+        </linearGradient>
+        <linearGradient id="et-area" x2="0" y2="1">
+            <stop stop-color="#8670ff" stop-opacity=".48"/><stop offset="1" stop-color="#695cff" stop-opacity=".02"/>
+        </linearGradient>
+        <pattern id="et-grid" width="36" height="32" patternUnits="userSpaceOnUse">
+            <path d="M0 32V0H36" stroke="#cecaff" stroke-opacity=".18" fill="none"/>
+        </pattern>
+        <path id="et-mean" pathLength="100" d="M-5 122C50 150 81 140 119 110S177 85 221 103 291 91 318 74 369 73 405 54L450 29"/>
+        <g id="et-candle" stroke="currentColor" fill="currentColor">
+            <path d="M0-11V34" stroke-width="2"/><rect x="-5" width="10" height="23" rx="1"/>
+        </g>
+    </defs>
+    <rect width="440" height="210" fill="url(#et-sky)"/>
+    <rect width="440" height="210" fill="url(#et-grid)"/>
+    <path d="M0 122C50 150 81 140 119 110S177 85 221 103 291 91 318 74 369 73 405 54L450 29V210H0Z" fill="url(#et-area)"/>
+    <path d="M9 115 27 134 45 147 63 121 81 129 99 104 117 86 135 94 153 65 171 78 189 89 207 113 225 91 243 102 261 79 279 69 297 43 315 59 333 80 351 64 369 51 387 60 405 34 423 24"
+          fill="none" stroke="#bcaeff" stroke-width="1.5" opacity=".55"/>
+    <g color="#5ae4dd">
+        <use href="#et-candle" transform="translate(9 94) scale(1 .9)"/>
+        <use href="#et-candle" transform="translate(63 119) scale(1 1.1)"/>
+        <use href="#et-candle" transform="translate(99 105)"/>
+        <use href="#et-candle" transform="translate(117 86) scale(1 .7)"/>
+        <use href="#et-candle" transform="translate(153 65) scale(1 1.2)"/>
+        <use href="#et-candle" transform="translate(225 91) scale(1 .9)"/>
+        <use href="#et-candle" transform="translate(261 79)"/>
+        <use href="#et-candle" transform="translate(279 69) scale(1 .42)"/>
+        <use href="#et-candle" transform="translate(297 43)"/>
+        <use href="#et-candle" transform="translate(351 64) scale(1 .7)"/>
+        <use href="#et-candle" transform="translate(369 51) scale(1 .54)"/>
+        <use href="#et-candle" transform="translate(405 34) scale(1 1.1)"/>
+        <use href="#et-candle" class="et-last" x="423" y="24"/>
+    </g>
+    <g color="#a091ff">
+        <use href="#et-candle" transform="translate(27 116) scale(1 .8)"/>
+        <use href="#et-candle" transform="translate(45 135) scale(1 .5)"/>
+        <use href="#et-candle" transform="translate(81 121) scale(1 .4)"/>
+        <use href="#et-candle" transform="translate(135 86) scale(1 .4)"/>
+        <use href="#et-candle" transform="translate(171 65) scale(1 .6)"/>
+        <use href="#et-candle" transform="translate(189 79) scale(1 .45)"/>
+        <use href="#et-candle" transform="translate(207 90)"/>
+        <use href="#et-candle" transform="translate(243 91) scale(1 .5)"/>
+        <use href="#et-candle" transform="translate(315 44) scale(1 .65)"/>
+        <use href="#et-candle" transform="translate(333 60) scale(1 .9)"/>
+        <use href="#et-candle" transform="translate(387 51) scale(1 .45)"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+        <use href="#et-mean" stroke="#1b1842" stroke-width="6"/>
+        <use href="#et-mean" stroke="#e2dbff" stroke-width="3"/>
+        <use href="#et-mean" class="et-trace" stroke="#b79aff" stroke-width="20" stroke-opacity=".45" stroke-dasharray=".1 100"/>
+        <use href="#et-mean" class="et-trace" stroke="white" stroke-width="8" stroke-dasharray=".1 100"/>
+    </g>
+    <path class="et-volume" stroke-width="10" stroke="#897dde" opacity=".66" d="M9 214v-38m18 38v-30m18 30v-25m18 25v-50m18 50v-22m18 22v-33m18 33v-53m18 53v-42m18 42v-62m18 62v-38m18 38v-29m18 29v-51m18 51v-45m18 45v-27m18 27v-53m18 53v-62m18 62v-83m18 83v-44m18 44v-55m18 55v-31m18 31v-48m18 48v-40m18 40v-63m18 63v-77"/>
+    <g transform="translate(19 26)" font-size="15" font-weight="700" fill="#eeeaff">
+        <path d="M0 0h19" stroke="#e2dbff" stroke-width="3" stroke-linecap="round"/>
+        <text x="28" y="5">Moyenne mobile</text>
+    </g>
+</svg>

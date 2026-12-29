@@ -1,0 +1,49 @@
+<svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+        <pattern id="oz-blocks" width="46" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+            <path fill="#285254" d="M1 1h16v12H1zM20 1h15v12H20zM1 16h10v14H1zM14 16h21v14H14zM38 1h7v29h-7z"/>
+        </pattern>
+        <pattern id="oz-grove" width="32" height="28" patternUnits="userSpaceOnUse">
+            <path fill="#387e66" opacity=".6" d="M6 3l4 8H2Zm17 12 4 8h-8Z"/>
+        </pattern>
+        <path id="oz-roads" d="M-15 17 51 49 90 84 164 83 233 55 260 27 253 -10M-5 132 90 84 115 18 153 -11M53 228 115 129 90 84 67 19 39 -5M115 129 176 115 196 78 188 42 204 -5M176 115 240 147 267 189 311 212M233 55 269 61 292 88 340 94 466 53M240 147 281 124 292 88M233 55 242 110 221 139M328 -10 301 48 335 67 340 94"/>
+        <path id="oz-route" pathLength="100" d="M90 84Q103 115 128 111L177 100Q196 97 202 118C209 146 236 150 253 137L281 116Q290 109 301 115L331 128"/>
+    </defs>
+    <rect width="440" height="210" fill="#103f40"/>
+    <path fill="#185343" d="M240 0H440V210H280L254 175 287 135 318 99 300 69ZM0 110 57 125 82 176 109 210H0Z"/>
+    <path fill="url(#oz-grove)" d="M295 0H440V210H224L259 167 301 114 312 79ZM0 110 57 125 82 176 109 210H0Z"/>
+    <path fill="url(#oz-blocks)" d="M0 0H80L104 24 140 0H186L183 50 217 74 164 120 102 125 65 99 31 130 0 109ZM133 142l32-19 57 32-19 48-84-12Z"/>
+    <path d="M-5 163C100 132 133 183 211 186S281 151 343 150M380 154Q416 121 445 129" stroke="#279baa" stroke-width="5" fill="none"/>
+    <path fill="#10758a" stroke="#3bafbb" stroke-width="2" d="M301 148Q331 134 341 117T364 121Q374 139 397 138T428 166L413 199 361 190Q352 167 323 170T301 148Z"/>
+    <path d="M363 152h21m-33 7h20m10 7h13" stroke="#71e0dd" stroke-linecap="round" opacity=".55"/>
+    <g fill="none" stroke-linejoin="round">
+        <use href="#oz-roads" stroke="#112e36" stroke-width="7"/>
+        <use href="#oz-roads" stroke="#4a7370" stroke-width="3"/>
+        <use href="#oz-route" stroke="#0a2931" stroke-width="9"/>
+        <use href="#oz-route" stroke="#98ffda" stroke-width="3" stroke-dasharray="1.25 2.25" stroke-linecap="round"/>
+        <use href="#oz-route" class="oz-travel" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 100"/>
+    </g>
+    <g text-anchor="middle" font-weight="800" fill="#fff">
+        <g font-size="13" stroke-width="1.5">
+            <circle cx="221" cy="48" r="11" fill="#ac602a" stroke="#ffcb79"/><text x="221" y="53">2</text>
+            <circle cx="26" cy="122" r="11" fill="#206756" stroke="#8bfbd6"/><text x="26" y="127">1</text>
+        </g>
+        <g transform="translate(90 84)">
+            <circle class="oz-alert" r="18" stroke="#ff7a66" fill="#ff68533f" stroke-width="2"/>
+            <circle r="16" stroke="#ffc3ab" stroke-width="2" fill="#bd3943"/>
+            <text y="6" font-size="18">4</text>
+        </g>
+        <rect x="21" y="18" width="138" height="31" rx="8" fill="#16262f" stroke="#ef8673"/>
+        <text x="90" y="39" font-size="16">Centre Winson</text>
+        <g transform="translate(331 128)">
+            <ellipse rx="23" ry="7" stroke="#80ffdd" fill="#7efed62e"/>
+            <g class="oz-pin">
+                <path d="M0 0C-7-8-20-19-20-32a20 20 0 1 1 40 0C20-19 7-8 0 0Z" fill="#85ffce"/>
+                <circle cy="-32" r="13" fill="#10554b"/>
+                <text y="-26" font-size="17">1</text>
+            </g>
+        </g>
+        <rect x="251" y="22" width="160" height="32" rx="8" fill="#092b30" stroke="#77e9c2"/>
+        <text x="331" y="43" fill="#c1ffe9" font-size="16">Lac de Bambois</text>
+    </g>
+</svg>
