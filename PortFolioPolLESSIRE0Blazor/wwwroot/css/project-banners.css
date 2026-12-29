@@ -1,0 +1,87 @@
+/* Chaque scène a un cadre de 440 × 210. Les commandes restent à taille réelle. */
+@media (min-width: 1140px) {
+    .cards.project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.project-grid .copy { padding: clamp(18px, 1.65vw, 24px); }
+.project-grid h3 { font-size: clamp(1.09rem, 1.55vw, 1.34rem); }
+.project-grid .prize { text-wrap: balance; }
+.project-grid .copy p.rail-note { color: #ffc79f; font-size: .91rem; font-weight: 700; margin-top: auto; }
+.project-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #101c34;
+    aspect-ratio: 440 / 210;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 12px 14px;
+    flex: none;
+    border-bottom: 1px solid #ffffff15;
+}
+.project-banner > svg, .project-banner::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.project-banner::after {
+    content: "";
+    background: linear-gradient(transparent 62%, #050d2059);
+}
+.banner-category, .banner-toggle {
+    color: #f3f6ff;
+    border: 1px solid #d5eeff45;
+    background: #081326eb;
+    border-radius: 40px;
+}
+.banner-category { font-size: .79rem; padding: 5px 12px; font-weight: 700; }
+.banner-toggle { width: 34px; height: 34px; display: grid; place-items: center; }
+.banner-toggle:hover { color: var(--aqua); border-color: currentColor; }
+.project-banner.is-paused * { animation-play-state: paused; }
+
+/* OutZen — d'un site saturé vers une sortie moins fréquentée. */
+.oz-alert { animation: oz-alert 2.6s ease-out infinite; }
+.oz-travel { animation: oz-travel 6.5s ease-in-out infinite; }
+.oz-pin { animation: oz-pin 6.5s ease-in-out infinite; }
+@keyframes oz-alert { to { transform: scale(2); opacity: 0; } }
+@keyframes oz-travel {
+    0%, 12% { stroke-dashoffset: 0; }
+    78%, 100% { stroke-dashoffset: -99.9; }
+}
+@keyframes oz-pin {
+    70%, 95% { transform: none; }
+    82% { transform: translateY(-9px); }
+}
+
+/* EconomicTrends — données illustratives. */
+.et-trace { animation: et-trace 8s linear infinite; }
+.et-last { transform-origin: 423px 47px; animation: et-tick 4.2s ease-in-out infinite; }
+.et-volume { transform-origin: 0 210px; animation: et-volume 4.2s ease-in-out infinite; }
+@keyframes et-trace { to { stroke-dashoffset: -100.1; } }
+@keyframes et-tick {
+    25% { transform: scaleY(.55); }
+    48% { transform: scaleY(.8); }
+    60% { transform: scaleY(.68); }
+    85% { transform: scaleY(1.25); }
+}
+@keyframes et-volume { 35% { transform: scaleY(.72); } 75% { transform: scaleY(1.12); } }
+
+/* RailSafe — le train va de x = -239 à 407, le capteur se trouve à x = 113.
+   La boucle de 1 100 unités revient à gauche hors champ. */
+.rs-train { animation: rs-pass 14s linear infinite; }
+.rs-occupied { animation: rs-detect 14s steps(1, end) infinite; }
+@keyframes rs-pass {
+    0%, 100% { transform: none; }
+    62.72% { transform: translateX(690px); }
+    62.73% { transform: translateX(-410px); }
+}
+@keyframes rs-detect {
+    0%, 73.3%, 100% { opacity: 1; }
+    32% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-banner * { animation: none; }
+    .banner-toggle { display: none; }
+}

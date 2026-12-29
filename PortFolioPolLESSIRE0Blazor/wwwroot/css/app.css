@@ -1,3 +1,4 @@
+@import url("./project-banners.css");
 @font-face{font-family:Manrope;src:url(../fonts/Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--base:#090f1d;--line:#25314a;--ink:#f4f6ff;--muted:#b0bdd2;--aqua:#63e2df;--violet:#b8a6ff;--gold:#ffda8b;font:16px/1.62 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--base)}
 *{box-sizing:border-box}
@@ -99,10 +100,7 @@ canvas[data-light=night]{box-shadow:0 0 2px 1px #bddfff,0 0 15px #749fff9e,0 0 8
 .copy p:not(.eyebrow,.prize),.detail,#mentions{color:var(--muted)}
 .copy a{margin-top:auto}
 .prize{font-size:.91rem;font-weight:bold;color:var(--gold)}
-.art{height:170px;background:center/cover;display:flex;align-items:flex-end;padding:16px 24px}
-.art span,.tags a{font-size:.84rem;border:1px solid #3b5068;color:#e0eaff;padding:6px 12px;background:#0d172bea;border-radius:100px;font-weight:650}
-.trips{background-image:url(../svg/trips.svg)}
-.markets{background-image:url(../svg/markets.svg)}
+.tags a{font-size:.84rem;border:1px solid #3b5068;color:#e0eaff;padding:6px 12px;background:#0d172bea;border-radius:100px;font-weight:650}
 .tags a{font-size:.95rem;padding:9px 16px}
 .tags a:hover{color:var(--aqua)}
 .entries{max-width:920px}
@@ -144,7 +142,6 @@ footer span{margin-right:auto}
  .awards br{display:none}
  .section-title{margin:36px 0 18px;flex-wrap:wrap}
  .copy{padding:20px}
- .art{height:146px}
  .tags{gap:8px}
  .tags a{font-size:.87rem}
  footer{gap:12px 18px}

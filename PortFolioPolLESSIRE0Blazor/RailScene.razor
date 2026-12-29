@@ -1,0 +1,84 @@
+<svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+        <linearGradient id="rs-sky" x2="0" y2="1">
+            <stop stop-color="#31305b"/><stop offset=".46" stop-color="#b66a72"/>
+            <stop offset=".75" stop-color="#ffab70"/><stop offset="1" stop-color="#ffdb9c"/>
+        </linearGradient>
+        <linearGradient id="rs-body" x2="0" y2="1">
+            <stop stop-color="#fff5e0"/><stop offset=".58" stop-color="#d7dfef"/>
+            <stop offset="1" stop-color="#8793b9"/>
+        </linearGradient>
+        <radialGradient id="rs-sun">
+            <stop stop-color="#fff5b4"/><stop offset="1" stop-color="#ffb452" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="rs-bridge" width="118" height="90" patternUnits="userSpaceOnUse" y="139">
+            <path fill="#131830" d="M0 0H118V90H106V56a47 47 0 0 0-94 0v34H0Z"/>
+            <path fill="none" stroke="#424368" stroke-width="3" d="M9 90V57a50 50 0 0 1 100 0V90"/>
+        </pattern>
+        <pattern id="rs-windows" width="15" height="14" patternUnits="userSpaceOnUse" y="107">
+            <rect x="1" y="1" width="11" height="8" rx="1.5" fill="#ffce88"/>
+            <path d="M4 2h7L7 9H1Z" fill="#ffefbe"/>
+        </pattern>
+        <g id="rs-coach">
+            <path fill="#14192f" d="M0 118H164V139H0Z"/>
+            <rect width="159" height="34" y="99" rx="4" fill="url(#rs-body)"/>
+            <rect y="105" width="159" height="15" fill="#1e2b49"/>
+            <path d="M0 123h159v5H0Z" fill="#de5726"/>
+            <rect x="14" y="107" width="132" height="11" fill="url(#rs-windows)"/>
+            <rect x="3" y="102" width="10" height="29" rx="2" fill="#62708f"/>
+            <rect x="5" y="107" width="6" height="11" rx="1" fill="#18243e"/>
+        </g>
+        <g id="rs-cab">
+            <path fill="#13182a" d="M0 119h148l-12 20H0Z"/>
+            <path fill="url(#rs-body)" d="M0 99H91Q107 99 123 109L155 126Q165 134 147 134H0Z"/>
+            <path fill="#1e2b49" d="M0 105H87Q100 105 109 116L91 120H0Z"/>
+            <path fill="#142339" d="M109 103Q121 104 146 121L126 118Z"/>
+            <path d="M0 123H76Q96 123 115 119Q107 127 80 128H0Z" fill="#de5726"/>
+            <path d="M15 107h69v11H15Z" fill="url(#rs-windows)"/>
+            <path fill="#ffffdd" d="M135 124h10l7 5h-9Z"/>
+            <path d="M0 97h62" stroke="#3a3752" stroke-width="4"/>
+        </g>
+    </defs>
+    <rect width="440" height="210" fill="#494363"/>
+    <rect width="440" height="112" fill="url(#rs-sky)"/>
+    <circle cx="330" cy="68" r="95" fill="url(#rs-sun)"/>
+    <circle cx="330" cy="68" r="36" fill="#ffe5ab"/>
+    <path d="M198 50h99l-22 4h-94ZM349 37h89l-70 4ZM285 60h63l-54 3Z" fill="#ffd7b3" opacity=".6"/>
+    <path d="M0 92 66 44 154 86 199 67 220 71 251 54 287 79 302 74 351 88 391 51 452 66V155H0Z" fill="#a45860"/>
+    <path d="M0 54 48 67 81 58 154 94 204 75 279 102 319 82 354 88 404 64 440 51V184L0 199Z" fill="#694261"/>
+    <path d="M0 97 63 77 161 124 241 88 310 120 415 85 444 89V210H0Z" fill="#393451"/>
+    <path d="M0 141 88 127 206 175 318 153 446 106V210H0Z" fill="#26263f"/>
+    <path d="M-5 41Q25 54 95 59Q214 72 402 58L450 52M0 76H440" fill="none" stroke="#22273d" stroke-width="1.6"/>
+    <path d="M44 136V43M387 136V42" stroke="#20243b" stroke-width="4"/>
+    <path d="M44 54l31 14H44m343-15-32 15h32M68 68v8m295-8v8M201 64v12M272 63v13" stroke="#20243b" stroke-width="2" fill="none"/>
+    <g class="rs-train">
+        <path stroke="#1b2032" stroke-width="3" fill="none" d="M81 97 61 88 84 77m-14 0h28"/>
+        <use href="#rs-cab" transform="translate(-79 0) scale(-1 1)"/>
+        <use href="#rs-coach" x="-76"/>
+        <use href="#rs-coach" x="86"/>
+        <use href="#rs-cab" x="248"/>
+    </g>
+    <rect y="140" width="440" height="70" fill="url(#rs-bridge)"/>
+    <path d="M0 141H440" stroke="#10172c" stroke-width="9"/>
+    <path d="M0 137H440" stroke="#dcaa8c" stroke-width="2"/>
+    <g transform="translate(113 0)">
+        <path stroke="#101629" stroke-width="6" d="M0 92V140m-8-4H8"/>
+        <rect x="-10" y="56" width="20" height="39" rx="9" stroke="#4a3e50" stroke-width="2" fill="#0b1326"/>
+        <circle cy="83" r="5.5" fill="#5cf6cb"/>
+        <g class="rs-occupied">
+            <circle cy="83" r="6" fill="#223246"/>
+            <circle cy="67" r="14" fill="#ff402e" opacity=".33"/>
+            <circle cy="67" r="6" fill="#ff5441" stroke="#ffac85"/>
+        </g>
+    </g>
+    <g transform="translate(16 14)" font-size="15" font-weight="800">
+        <rect width="145" height="30" rx="8" fill="#11192f"/>
+        <circle cx="16" cy="15" r="4" fill="#5cf6cb"/>
+        <text x="30" y="20" fill="#b5fbe3">Zone libre</text>
+        <g class="rs-occupied">
+            <rect width="145" height="30" rx="8" fill="#11192f"/>
+            <circle cx="16" cy="15" r="4" fill="#ff8766"/>
+            <text x="30" y="20" fill="#ffd1ad">Zone occupée</text>
+        </g>
+    </g>
+</svg>

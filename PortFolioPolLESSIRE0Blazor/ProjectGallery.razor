@@ -1,17 +1,27 @@
 @using PortFolioPolLESSIRE0Blazor.Models
 @inject PortFolioPolLESSIRE0Blazor.Services.ProjectService Projects
 <DataSection T="ProjectModel" Load="Projects.GetProjectsAsync" Context="rows">
-    <div class="cards">
-        @foreach (var p in rows.Take(Featured ? 2 : rows.Count))
+    <div class="cards project-grid">
+        @foreach (var p in VisibleProjects(rows))
         {
-            <article class="card" @key="p.Id">
-                @if (p.Name == "OutZen")
+            <article class="card" @key="p">
+                @switch (p.Name)
                 {
-                    <div class="art trips"><span>Tourisme &amp; mobilité</span></div>
-                }
-                else if (p.Name == "EconomicTrendsPolLESSIRE")
-                {
-                    <div class="art markets"><span>Analyse financière</span></div>
+                    case "OutZen":
+                        <ProjectBanner Name="@p.Name" Category="Tourisme & mobilité">
+                            <OutZenScene />
+                        </ProjectBanner>
+                        break;
+                    case "EconomicTrendsPolLESSIRE":
+                        <ProjectBanner Name="@p.Name" Category="Analyse financière">
+                            <MarketScene />
+                        </ProjectBanner>
+                        break;
+                    case RailName:
+                        <ProjectBanner Name="@p.Name" Category="Simulation ferroviaire">
+                            <RailScene />
+                        </ProjectBanner>
+                        break;
                 }
                 <div class="copy">
                     <h3>@p.Name</h3>
@@ -19,6 +29,10 @@
                     @if (p.Name == "OutZen")
                     {
                         <p class="prize">Prix Datas et Prix WallonieEnPoche · En équipe</p>
+                    }
+                    @if (p == railPreview)
+                    {
+                        <p class="rail-note">Démonstrateur en développement</p>
                     }
                     @if (p.StartDate is DateTime start && start != default)
                     {
@@ -35,4 +49,23 @@
 </DataSection>
 @code {
     [Parameter] public bool Featured { get; set; }
+
+    private const string RailName = "RailSafe Simulator";
+
+    // Carte temporaire, remplacée dès que la source fournit la fiche du simulateur.
+    private readonly ProjectModel railPreview = new()
+    {
+        Name = RailName,
+        Description = "Je conçois un simulateur pour tester la surveillance d’une voie ferrée. Le scénario reproduit le passage d’un train, une panne de capteur ou une perte de communication pour vérifier les alertes."
+    };
+
+    private IEnumerable<ProjectModel> VisibleProjects(List<ProjectModel> rows)
+    {
+        var rail = rows.FirstOrDefault(p => p.Name == RailName);
+        if (!Featured)
+            return rail is null ? rows.Append(railPreview) : rows;
+
+        return rows.Where(p => p.Name is "OutZen" or "EconomicTrendsPolLESSIRE")
+                   .Append(rail ?? railPreview);
+    }
 }
