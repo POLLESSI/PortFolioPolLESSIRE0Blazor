@@ -20,6 +20,7 @@ Welcome to my professional portfolio developed in **Blazor WebAssembly**, combin
 - 🧾 **Homepage**: Immersive overview with animated SVG background, parallax and responsive menu.
 - 🎓 **Certifications**: Dynamic display of my certifications, with progressive loading on scroll.
 - 🧩 **Projects**: Presentation of concrete projects with context, technologies and technical challenges.
+- **Projects & Achievements**: Bilingual French/English timeline of 17 software projects, hackathons and training exercises (2019 onward). Accessible from the homepage, projects page and navigation menu. The English view can be opened at `achievements?lang=en`. This editorial content is compiled into the application; the eight ML-DSA-87-authenticated JSON datasets and their detached signature are unchanged.
 - 🌍 **Skills**: Languages, frameworks, cybersecurity tools.
 - 📜 **Languages**: French: Native Language, English: Conversational and Computer, Dutch: Conversational, C#, .NET, JavaScript, SQL, Python, VBA, Assembler, ...
 _ 🌍 **Interests**: Geology, Astronomy, Computer Science, Cybersecurity, Mechanics, 3D Creation, Victim Assistance...
@@ -71,6 +72,7 @@ dotnet run --project PortFolioPolLESSIRE0Blazor/PortFolioPolLESSIRE0Blazor.cspro
 🤝 Contact
 📫 Email : lessirepol@gmail.com
 🔗 LinkedIn : https://www.linkedin.com/in/pol-lessire-bb3746135/
+
 
 
 
