@@ -1,39 +1,12 @@
 [
   {
-    "Id": 1,
-    "School": "Ecole gardienne de Bambois",
-    "Degree": "Ecole Gardienne",
-    "FieldOfStudy": "",
-    "Description": "",
-    "StartDate": "1973-09-03",
-    "EndDate": "1976-06-30"
-  },
-  {
-    "Id": 2,
-    "School": "Institut St Feuillen Fosses-La-Ville",
-    "Degree": "Ecole Primaire",
-    "FieldOfStudy": "Ecole primaire",
-    "Description": "",
-    "StartDate": "1976-09-01",
-    "EndDate": "1983-06-30"
-  },
-  {
-    "Id": 3,
-    "School": "ITHE Grand Manil - Gembloux",
-    "Degree": "CESI d'étude Professionnel et Technique",
-    "FieldOfStudy": "Science Expérimentales et Techniques",
-    "Description": "",
-    "StartDate": "1983-09-01",
-    "EndDate": "1988-06-30"
-  },
-  {
-    "Id": 4,
-    "School": "ITCAa Namur",
-    "Degree": "CESI Professionnel et Technique",
-    "FieldOfStudy": "Boucherie Charcuterie",
-    "Description": "",
-    "StartDate": "1988-09-01",
-    "EndDate": "1989-06-30"
+    "Id": 12,
+    "School": "Ecole Industrielle et commerciale d'Auvelais (EICA)",
+    "Degree": "CESS de transition",
+    "FieldOfStudy": "Langue, Bureautique et Informatique",
+    "Description": "Néerlandais avancé (UF3), Anglais avancé (UF3 et UF4), Excel de base et avancé (UF1, UF2 et UF3), Word de base (UF1), Windows, Maintenance Software, Maintenance Hardware, Access de base et Avancé (UF1 et UF2) Electronique de base, Technicien Programmeur, Communication Inerrante au Secteur Tertiaire, Maintenance Informatique, ...  .",
+    "StartDate": "2005-09-09",
+    "EndDate": "2026-12-31"
   },
   {
     "Id": 5,
@@ -45,31 +18,40 @@
     "EndDate": "2024-06-30"
   },
   {
-    "Id": 6,
-    "School": "Centre d'instruction de Saive",
-    "Degree": "Instruction de base",
-    "FieldOfStudy": "Service Militaire",
-    "Description": "",
-    "StartDate": "1991-12-01",
-    "EndDate": "1992-01-31"
+    "Id": 13,
+    "School": "Technofutur TIC Gosselies",
+    "Degree": "CAP",
+    "FieldOfStudy": "Python, Javascript .NET C#, SQL, Razor, Angular, Blazor et React",
+    "Description": "Fondement de l'IT3, Renforcement, Architecture Logiciel,  Développeur Full Stack .NET C# Cyber sécurité",
+    "StartDate": "2021-06-15",
+    "EndDate": "2023-11-03"
   },
   {
-    "Id": 7,
-    "School": "Centre d'Instruction de Peutie",
-    "Degree": "Instruction Boucherie - Cuisine",
-    "FieldOfStudy": "Service Militaire",
-    "Description": "",
-    "StartDate": "1992-02-01",
-    "EndDate": "1992-02-29"
+    "Id": 14,
+    "School": "AROCA - MJ Sambreville",
+    "Degree": "CAP",
+    "FieldOfStudy": "Découverte des Arts de la Scène",
+    "Description": "Découverte du vocabulaire du monde du spectacle, Organisation de A à Z d'un concert en pleine période de confinement Covid, Créations et Montages vidéos avec du matériel professionnel (Communauté Wallonie Bruxelles Naninne) et utilisation de Filmora et Davinci Resolve, ... . Stage chez Live4Live à Les Isnes.",
+    "StartDate": "2021-10-05",
+    "EndDate": "2021-12-30"
   },
   {
-    "Id": 8,
-    "School": "1CHA EMS 7 ème Brigade Marche-En-Famenne",
-    "Degree": "Boucherie, Cuisine Collective et service en salle",
-    "FieldOfStudy": "Service Militaire",
+    "Id": 10,
+    "School": "Centre PIVO Asse",
+    "Degree": "Recyclages Loi Tobback, Contrôle des Personnes, EPI Incendie, Premiers soins, Formations Garde Mobile et intervenant après alarmes et cour de conduites défensives",
+    "FieldOfStudy": "Gardiennage",
     "Description": "",
-    "StartDate": "1992-03-01",
-    "EndDate": "1992-12-31"
+    "StartDate": "1998-03-03",
+    "EndDate": "2016-06-30"
+  },
+  {
+    "Id": 11,
+    "School": "Communauté Éducative Saint-Jean-Baptiste (CESJB)",
+    "Degree": "Cours d'anglais de base (UF1 et UF2) et cours de néerlandais de base (UF1 et UF2)e",
+    "FieldOfStudy": "Anglais et Néerlandais de base",
+    "Description": "",
+    "StartDate": "1995-09-09",
+    "EndDate": "2005-06-30"
   },
   {
     "Id": 9,
@@ -81,12 +63,66 @@
     "EndDate": "1994-10-15"
   },
   {
-    "Id": 10,
-    "School": "Centre PIVO Asse",
-    "Degree": "Recyclages Loi Tobback, Contrôle des Personnes, EPI Incendie, Premiers soins, Formations Garde Mobile et intervenant après alarmes et cour de conduites défensives",
-    "FieldOfStudy": "Gardiennage",
+    "Id": 8,
+    "School": "1CHA EMS 7 ème Brigade Marche-En-Famenne",
+    "Degree": "Boucherie, Cuisine Collective et service en salle",
+    "FieldOfStudy": "Service Militaire",
     "Description": "",
-    "StartDate": "1998-03-03",
-    "EndDate": "2016-06-30"
+    "StartDate": "1992-03-01",
+    "EndDate": "1992-12-31"
+  },
+  {
+    "Id": 7,
+    "School": "Centre d'Instruction de Peutie",
+    "Degree": "Instruction Boucherie - Cuisine",
+    "FieldOfStudy": "Service Militaire",
+    "Description": "",
+    "StartDate": "1992-02-01",
+    "EndDate": "1992-02-29"
+  },
+  {
+    "Id": 6,
+    "School": "Centre d'instruction de Saive",
+    "Degree": "Instruction de base",
+    "FieldOfStudy": "Service Militaire",
+    "Description": "",
+    "StartDate": "1991-12-01",
+    "EndDate": "1992-01-31"
+  },
+  {
+    "Id": 4,
+    "School": "ITCAa Namur",
+    "Degree": "CESI Professionnel et Technique",
+    "FieldOfStudy": "Boucherie Charcuterie",
+    "Description": "",
+    "StartDate": "1988-09-01",
+    "EndDate": "1989-06-30"
+  },
+  {
+    "Id": 3,
+    "School": "ITHE Grand Manil - Gembloux",
+    "Degree": "CESI d'étude Professionnel et Technique",
+    "FieldOfStudy": "Science Expérimentales et Techniques",
+    "Description": "",
+    "StartDate": "1983-09-01",
+    "EndDate": "1988-06-30"
+  },
+  {
+    "Id": 2,
+    "School": "Institut St Feuillen Fosses-La-Ville",
+    "Degree": "Ecole Primaire",
+    "FieldOfStudy": "Ecole primaire",
+    "Description": "",
+    "StartDate": "1976-09-01",
+    "EndDate": "1983-06-30"
+  },
+  {
+    "Id": 1,
+    "School": "Ecole gardienne de Bambois",
+    "Degree": "Ecole Gardienne",
+    "FieldOfStudy": "",
+    "Description": "",
+    "StartDate": "1973-09-03",
+    "EndDate": "1976-06-30"
   }
 ]
