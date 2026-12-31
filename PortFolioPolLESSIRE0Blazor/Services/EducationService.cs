@@ -12,18 +12,24 @@ public class EducationService(PortfolioSource source)
                           .ThenByDescending(item => item.Id)
                           .ToList();
 
-        // Afficher ITCAa - CELOR juste après la 1CHA, sans modifier les dates.
-        const int celorId = 5;
-        const int brigadeId = 8;
-        var celor = ordered.Find(item => item.Id == celorId);
-        var brigade = ordered.Find(item => item.Id == brigadeId);
-        if (celor is not null && brigade is not null)
-        {
-            ordered.Remove(celor);
-            ordered.Insert(ordered.IndexOf(brigade) + 1, celor);
-        }
-
+        // Deux exceptions d'affichage, sans modifier les dates des formations.
+        const int technofuturId = 13, eicaId = 12;
+        const int celorId = 5, brigadeId = 8;
+        MoveRelative(ordered, technofuturId, eicaId, after: false);
+        MoveRelative(ordered, celorId, brigadeId, after: true);
         return ordered;
+    }
+
+    private static void MoveRelative(List<EducationModel> rows, int id, int anchorId, bool after)
+    {
+        var item = rows.Find(row => row.Id == id);
+        var anchor = rows.Find(row => row.Id == anchorId);
+        if (item is null || anchor is null)
+            return;
+
+        rows.Remove(item);
+        var index = rows.IndexOf(anchor);
+        rows.Insert(after ? index + 1 : index, item);
     }
 
     public async Task<EducationModel?> GetEducationByIdAsync(int id) =>
