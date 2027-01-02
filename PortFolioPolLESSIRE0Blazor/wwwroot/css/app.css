@@ -179,7 +179,24 @@ footer span{margin-right:auto}
 @media(max-width:740px){.archive-group{margin-top:30px}.archive-group summary{padding-inline:16px}.archive-group .detail{padding-inline:16px}}
 
 
-/* Fiche de projet Python, uniquement sur la page Projets. */
+/* Accès direct depuis l’accueil et fiche partagée avec la page Projets. */
+.mm-shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 8px;
+    font-size: .94rem;
+}
+.mm-dots {
+    width: 9px;
+    height: 9px;
+    margin-right: 39px;
+    border-radius: 50%;
+    background: #ff6677;
+    box-shadow: 13px 0 #ffca52, 26px 0 #4fe1c0, 39px 0 #739bff;
+}
+.mastermind h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
 .card.mastermind {
     display: grid;
     grid-template-columns: 39% minmax(0, 1fr);
