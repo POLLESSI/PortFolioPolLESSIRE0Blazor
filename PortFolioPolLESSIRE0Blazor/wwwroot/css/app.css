@@ -178,3 +178,69 @@ footer span{margin-right:auto}
 .archive-group .detail p{overflow-wrap:anywhere}
 @media(max-width:740px){.archive-group{margin-top:30px}.archive-group summary{padding-inline:16px}.archive-group .detail{padding-inline:16px}}
 
+
+/* Fiche de projet Python, uniquement sur la page Projets. */
+.card.mastermind {
+    display: grid;
+    grid-template-columns: 39% minmax(0, 1fr);
+    margin-top: 22px;
+    scroll-margin-top: 6rem;
+}
+.mastermind .copy { gap: 12px; padding: clamp(20px, 3vw, 36px); }
+.mastermind code { color: #d3c7ff; font-size: .96em; }
+.mm-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: .86rem;
+    font-weight: 650;
+    color: var(--muted);
+    margin-top: 4px;
+}
+.mm-meta span:first-child { color: var(--gold); }
+.mm-visual {
+    display: grid;
+    place-items: center;
+    padding: 32px 7%;
+    background:
+        radial-gradient(#8baeff40 .9px, transparent 1px) 0 0 / 16px 16px,
+        radial-gradient(ellipse at 12% 10%, #205578, transparent 72%),
+        linear-gradient(145deg, #10243c, #32295c);
+}
+.mm-console {
+    width: 100%;
+    max-width: 370px;
+    border-radius: 14px;
+    background: #0a1021;
+    border: 1px solid #8daeee70;
+    box-shadow: 0 16px 32px #04092070;
+    overflow: hidden;
+    font: 600 clamp(.76rem, 1.17vw, 1rem)/1.5 ui-monospace, Consolas, monospace;
+}
+.mm-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1b2942;
+    border-bottom: 1px solid #3c5378;
+    padding: 11px 6%;
+}
+.mm-bar span, .mm-prompt { color: var(--aqua); }
+.mm-bar small { margin-left: auto; font: 600 .75rem Manrope,sans-serif; color: #b7c8e3; }
+.mm-prompt { padding: 20px 6% 14px; }
+.mm-prompt span { color: #cbbaff; }
+.mm-prompt b { color: var(--gold); }
+.mm-palette { display: flex; justify-content: space-evenly; padding: 6px 2% 26px; }
+.mm-palette i {
+    width: 14%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 26%, #ffffffa6, transparent 27%),
+                radial-gradient(circle at 45% 28%, transparent 36%, #05072080 100%), var(--peg);
+    box-shadow: inset 0 1px 2px #ffffff90, 0 0 0 4px #080c18, 0 0 0 5px #35425d;
+}
+@media (max-width: 900px) {
+    .card.mastermind { grid-template-columns: 100%; }
+    .mm-visual { padding-block: 26px; }
+    .mm-console { font-size: clamp(.74rem, 3.2vw, 1rem); }
+}
