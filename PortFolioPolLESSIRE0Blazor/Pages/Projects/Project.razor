@@ -1,6 +1,36 @@
 @page "/project"
+@using PortFolioPolLESSIRE0Blazor.Models
 <PageTitle>Projets · Pol Lessire</PageTitle>
 <h1>Projets</h1>
 <p class="archive-link"><a class="outline" href="achievements">Voir l’historique des réalisations depuis 2019 →</a></p>
 <ProjectGallery />
 
+<article class="card mastermind" id="mastermind" aria-labelledby="mastermind-title">
+    <div class="mm-visual" aria-hidden="true">
+        <div class="mm-console">
+            <div class="mm-bar"><span>&gt;_</span> Python 3 <small>Exemple illustré</small></div>
+            <div class="mm-prompt">&gt;&gt;&gt; <span>random.sample</span>(palette, <b>4</b>)</div>
+            <div class="mm-palette">
+                <i style="--peg:#ff6677"></i><i style="--peg:#ffca52"></i>
+                <i style="--peg:#4fe1c0"></i><i style="--peg:#739bff"></i>
+            </div>
+        </div>
+    </div>
+    <div class="copy">
+        <p class="eyebrow">Python 3 · Application console</p>
+        <h2 id="mastermind-title">Mastermind</h2>
+        <p>J’ai développé ce jeu de déduction entièrement en Python 3 pendant le premier confinement, dans le cadre de ma formation de technicien programmeur à l’EICA d’Auvelais.</p>
+        <p>À chaque partie, <code>random.sample()</code> tirait les couleurs à deviner. J’ai utilisé plusieurs compteurs pour évaluer les propositions du joueur.</p>
+        <div class="mm-meta">
+            <span>Printemps 2020</span>
+            @if (ProjectArchive.Mastermind.ProjectUrl is { } url)
+            {
+                <a href="@url">Code sur GitHub →</a>
+            }
+            else
+            {
+                <span>Code source indisponible</span>
+            }
+        </div>
+    </div>
+</article>

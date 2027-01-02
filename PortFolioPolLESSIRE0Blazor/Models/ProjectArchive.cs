@@ -5,6 +5,21 @@ namespace PortFolioPolLESSIRE0Blazor.Models;
 // This archive is outside the scope of the detached data signature.
 internal static class ProjectArchive
 {
+    // Renseigner ProjectUrl ici lorsque le dépôt d’origine sera disponible.
+    internal static ArchiveEntry Mastermind { get; } = new(
+        "Mastermind — Jeu de déduction en Python 3",
+        "Mastermind — A deduction game in Python 3",
+        "Printemps 2020 | EICA, Auvelais",
+        "Spring 2020 | EICA, Auvelais",
+        [
+            "Pendant le premier confinement, j’ai développé ce jeu en console entièrement en Python 3 dans le cadre de ma formation de technicien programmeur à l’EICA d’Auvelais.",
+            "Le joueur devait retrouver une combinaison secrète de couleurs. J’ai utilisé random.sample() pour tirer les couleurs au hasard et plusieurs compteurs pour évaluer chaque proposition."
+        ],
+        [
+            "During the first COVID-19 lockdown, I built this console game entirely in Python 3 as part of my programming course at EICA in Auvelais.",
+            "The player had to deduce a hidden sequence of colours. I used random.sample() to select the colours at random and several counters to evaluate each guess."
+        ]);
+
     internal static IReadOnlyList<ArchiveSection> Sections { get; } =
     [
         new ArchiveSection("Projets actuels et sélectionnés", "Current and selected projects",
@@ -144,20 +159,14 @@ internal static class ProjectArchive
                 "June – August 2020 | EICA, Auvelais",
                 ["Développement d’une application web de réservation de repas lors d’événements avec Python, Django, MySQL et PostgreSQL, comme projet final de la formation de technicien programmeur."],
                 ["Developed a web application for reserving meals at events using Python, Django, MySQL and PostgreSQL, as a final programmer technician training project."]),
+            Mastermind,
             new ArchiveEntry(
                 "Exercice de programmation de type Flappy Bird",
                 "Flappy Bird-style programming exercise",
                 "Octobre 2019 – janvier 2020 | EICA, Auvelais",
                 "October 2019 – January 2020 | EICA, Auvelais",
                 ["Création d’un exercice Python inspiré du principe d’un jeu d’oiseau et d’obstacles."],
-                ["Created a Python programming exercise inspired by the mechanics of a bird-obstacle game."]),
-            new ArchiveEntry(
-                "Mastermind — Exercice de programmation",
-                "Mastermind — programming exercise",
-                "Avril – septembre 2019 | EICA, Auvelais",
-                "April – September 2019 | EICA, Auvelais",
-                ["Création d’une implémentation en console Python du jeu de déduction Mastermind, avec génération de codes aléatoires par échantillonnage."],
-                ["Created a Python console implementation of the Mastermind deduction game, generating random codes using the sampling method."])
+                ["Created a Python programming exercise inspired by the mechanics of a bird-obstacle game."])
         ])
     ];
 }
